@@ -106,7 +106,26 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
 .mu-wizard [data-step] { min-width:0; margin:0; border:0; padding:0; }
 .mu-date { display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:.5rem; }
 .mu-date select { min-width:0; }
-.mu-wizard-nav { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }</style></head><body><main class="section registration-page mu-wizard"><div class="registration-page-top"><a href="competencia.html">Volver a grupos de competencia</a></div><h1 class="display">Encuesta de audición 2027</h1><p id="mu-progress" tabindex="-1" aria-live="polite">Etapa 1 de 7</p><section class="audition-quiz" aria-label="Encuesta"><div class="quiz-flow"><form id="solicitud-local" novalidate><p>Modo Urbano usará estos datos para gestionar la audición y contactar a la participante o a su mayor a cargo.</p>
+.mu-wizard-nav { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }</style><style>
+.mu-audition-success {
+  margin-top:1.5rem;
+  padding:clamp(1.25rem,5vw,3rem);
+  text-align:center;
+  border:1px solid #5bc7e8;
+  border-radius:1.15rem;
+  background:var(--glass-panel,#111a20);
+  box-shadow:0 0 1.75rem #42caff33;
+}
+.mu-audition-success > p { margin-block:.8rem; }
+.mu-audition-check { display:block; margin:0 auto 1.25rem; width:4.5rem; height:4.5rem; color:#93edff; filter:drop-shadow(0 0 8px #42caff88); }
+.mu-audition-success .mu-wizard-nav { justify-content:center; }
+@media (prefers-reduced-motion:no-preference) {
+  .mu-audition-check { animation:mu-confirm-pop .45s ease-out both; }
+  .mu-audition-check path { stroke-dasharray:1; animation:mu-confirm-draw .55s .2s ease-out both; }
+}
+@keyframes mu-confirm-pop { from { opacity:0; transform:scale(.7); } }
+@keyframes mu-confirm-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+</style></head><body><main class="section registration-page mu-wizard"><div class="registration-page-top"><a href="competencia.html">Volver a grupos de competencia</a></div><div id="mu-audition-steps"><h1 class="display">Encuesta de audición 2027</h1><p id="mu-progress" tabindex="-1" aria-live="polite">Etapa 1 de 7</p><section class="audition-quiz" aria-label="Encuesta"><div class="quiz-flow"><form id="solicitud-local" novalidate><p>Modo Urbano usará estos datos para gestionar la audición y contactar a la participante o a su mayor a cargo.</p>
       <div data-step><div class="mu-brutal"><input id="local-name" name="name" autocomplete="name" required minlength="2" maxlength="100"><label for="local-name">Nombre y apellido</label></div></div>
       <div data-step hidden>
   <p>Elegí tu fecha de nacimiento para calcular tu edad de competencia.</p>
@@ -137,10 +156,24 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
 </div>
 <div data-step hidden><label for="local-notes">Comentarios (opcional)</label>
       <textarea id="local-notes" name="notes" rows="3" maxlength="400"></textarea>
-      <p>Primero guardamos tu inscripción. Después se abre WhatsApp con tus respuestas para que puedas revisar y enviar el mensaje al estudio.</p></div>
-      <div class="mu-wizard-nav"><button class="action" type="button" data-back hidden>Anterior</button><button class="action mu-marquee-action" type="button" data-next>Continuar</button><button class="action mu-marquee-action action-bright" hidden type="submit" disabled><span class="mu-action-label">Enviar solicitud por WhatsApp</span></button>
+      <p>Cuando se guarde tu inscripción, vas a poder continuar a WhatsApp para revisar y enviar el mensaje al estudio.</p></div>
+      <div class="mu-wizard-nav"><button class="action" type="button" data-back hidden>Anterior</button><button class="action mu-marquee-action" type="button" data-next>Continuar</button><button class="action mu-marquee-action action-bright" hidden type="submit" disabled><span class="mu-action-label">Guardar inscripción</span></button>
       </div><p role="status"></p>
-    </form></div></section></main><script>const cutoff = "2027-08-01"; (function setupLocalAudition(competitionAge, categoryFor, crews, whatsappUrl) {
+    </form></div></section></div>
+<section class="mu-audition-success" id="mu-audition-success" aria-labelledby="mu-audition-success-title" hidden>
+  <svg class="mu-audition-check" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4">
+    <circle cx="32" cy="32" r="28"/>
+    <path d="m19 32 9 9 17-18" pathLength="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1 class="display" id="mu-audition-success-title" tabindex="-1">¡INSCRIPCIÓN EXITOSA!</h1>
+  <p>Tus datos fueron registrados correctamente para las audiciones 2027.</p>
+  <p>Estás un paso más cerca de formar parte de nuestras crews.</p>
+  <p id="mu-audition-receipt"></p>
+  <div class="mu-wizard-nav">
+    <a class="action mu-marquee-action action-bright" id="mu-audition-whatsapp" target="_blank" rel="noopener noreferrer"><span class="mu-action-label">CONTINUAR A WHATSAPP</span></a>
+    <a class="action action-dark" href="../index.html#menu-categorias">VOLVER AL INICIO</a>
+  </div>
+</section></main><script>const cutoff = "2027-08-01"; (function setupLocalAudition(competitionAge, categoryFor, crews, whatsappUrl) {
   const form = document.querySelector("#solicitud-local");
   const birthDate = form.elements.birthDate;
   const crew = form.elements.crewId;
@@ -218,17 +251,9 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
     submit.disabled = true;
     back.disabled = true;
     status.textContent = "Guardando tu inscripción…";
-    let popup;
     try {
       attemptId ||= crypto.randomUUID();
       sessionValue(attemptKey, attemptId);
-      // Reserve a tab during the user gesture, but navigate only after Firestore acknowledges.
-      popup = window.open("", "_blank");
-      if (popup) {
-        popup.opener = null;
-        popup.document.title = "Guardando inscripción";
-        popup.document.body.textContent = "Guardando tu inscripción…";
-      }
       saveModule ??= import("../public/save-audition.mjs").catch(error => {
         saveModule = null;
         throw error;
@@ -237,18 +262,12 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
       await saveAudition(values, attemptId);
       savedId = attemptId;
       sessionValue(savedKey, savedId);
-      status.textContent = "Inscripción guardada. Identificador: " + savedId + ". ";
-      const link = document.createElement("a");
-      link.href = url.href;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Abrir WhatsApp";
-      status.append(link);
-      if (popup && !popup.closed) {
-        try { popup.location.replace(url.href); } catch { popup.close(); }
-      }
+      document.querySelector("#mu-audition-whatsapp").href = url.href;
+      document.querySelector("#mu-audition-receipt").textContent = "Identificador de inscripción: " + savedId;
+      document.querySelector("#mu-audition-steps").hidden = true;
+      document.querySelector("#mu-audition-success").hidden = false;
+      document.querySelector("#mu-audition-success-title").focus();
     } catch (error) {
-      if (popup && !popup.closed) popup.close();
       status.textContent = error.code === "permission-denied"
         ? "No pudimos confirmar el guardado. Si el error continúa, consultá al estudio e indicá este código: " + attemptId
         : error.code || error instanceof TypeError
