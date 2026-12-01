@@ -194,8 +194,6 @@
   gap:.65rem;
   padding:clamp(.35rem,1.4vw,.75rem) .15rem;
   font-size:clamp(.62rem,2.5vw,.9rem);
-  background:#101010;
-  border-radius:.8rem;
   font-weight:800;
 }
 .mu-crew-intro-mark--alpha { color:#ff2929; }
@@ -220,192 +218,302 @@ body:has(.mu-welcome[open]) { overflow:hidden; }
 .mu-music-toggle[hidden] { display:none; }
 </style><style>
 .mu-welcome[open], .mu-welcome::backdrop { background:#000; }
-/* From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/quiet-snail-9
-MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem), SelfMadeSystem (SelfMadeSystem) */
-.mu-welcome-pattern::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background-image: radial-gradient(
-    ellipse 1.5px 2px at 1.5px 50%,
-    #0000 0,
-    #0000 90%,
-    #000 100%
-  );
-  background-size: 25px 8px;
-}
-
-.mu-welcome-pattern {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .58;
+/* From Uiverse.io by whoisyourdeadie - https://uiverse.io/whoisyourdeadie/foolish-rabbit-13
+MIT License, Copyright (c) whoisyourdeadie (daria) */
+.mu-matrix-container {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:.44;
   width: 100%;
   height: 100%;
-
-  background-color: #000;
-  background-image: radial-gradient(4px 100px at 0px 235px, #ff2929, #0000),
-    radial-gradient(4px 100px at 300px 235px, #ff2929, #0000),
-    radial-gradient(1.5px 1.5px at 150px 117.5px, #ff2929 100%, #0000 150%),
-    radial-gradient(4px 100px at 0px 252px, #3589ff, #0000),
-    radial-gradient(4px 100px at 300px 252px, #3589ff, #0000),
-    radial-gradient(1.5px 1.5px at 150px 126px, #3589ff 100%, #0000 150%),
-    radial-gradient(4px 100px at 0px 150px, #ffdc00, #0000),
-    radial-gradient(4px 100px at 300px 150px, #ffdc00, #0000),
-    radial-gradient(1.5px 1.5px at 150px 75px, #ffdc00 100%, #0000 150%),
-    radial-gradient(4px 100px at 0px 253px, #fff, #0000),
-    radial-gradient(4px 100px at 300px 253px, #fff, #0000),
-    radial-gradient(1.5px 1.5px at 150px 126.5px, #fff 100%, #0000 150%),
-    radial-gradient(4px 100px at 0px 204px, #ff2929, #0000),
-    radial-gradient(4px 100px at 300px 204px, #ff2929, #0000),
-    radial-gradient(1.5px 1.5px at 150px 102px, #ff2929 100%, #0000 150%),
-    radial-gradient(4px 100px at 0px 134px, #3589ff, #0000),
-    radial-gradient(4px 100px at 300px 134px, #3589ff, #0000),
-    radial-gradient(1.5px 1.5px at 150px 67px, #3589ff 100%, #0000 150%),
-    radial-gradient(4px 100px at 0px 179px, #ffdc00, #0000),
-    radial-gradient(4px 100px at 300px 179px, #ffdc00, #0000),
-    radial-gradient(1.5px 1.5px at 150px 89.5px, #ffdc00 100%, #0000 150%),
-    radial-gradient(4px 100px at 0px 299px, #fff, #0000),
-    radial-gradient(4px 100px at 300px 299px, #fff, #0000),
-    radial-gradient(1.5px 1.5px at 150px 149.5px, #fff 100%, #0000 150%),
-    radial-gradient(4px 100px at 0px 215px, #ff2929, #0000),
-    radial-gradient(4px 100px at 300px 215px, #ff2929, #0000),
-    radial-gradient(1.5px 1.5px at 150px 107.5px, #ff2929 100%, #0000 150%),
-    radial-gradient(4px 100px at 0px 281px, #3589ff, #0000),
-    radial-gradient(4px 100px at 300px 281px, #3589ff, #0000),
-    radial-gradient(1.5px 1.5px at 150px 140.5px, #3589ff 100%, #0000 150%),
-    radial-gradient(4px 100px at 0px 158px, #ffdc00, #0000),
-    radial-gradient(4px 100px at 300px 158px, #ffdc00, #0000),
-    radial-gradient(1.5px 1.5px at 150px 79px, #ffdc00 100%, #0000 150%),
-    radial-gradient(4px 100px at 0px 210px, #fff, #0000),
-    radial-gradient(4px 100px at 300px 210px, #fff, #0000),
-    radial-gradient(1.5px 1.5px at 150px 105px, #fff 100%, #0000 150%);
-  background-size:
-    300px 235px,
-    300px 235px,
-    300px 235px,
-    300px 252px,
-    300px 252px,
-    300px 252px,
-    300px 150px,
-    300px 150px,
-    300px 150px,
-    300px 253px,
-    300px 253px,
-    300px 253px,
-    300px 204px,
-    300px 204px,
-    300px 204px,
-    300px 134px,
-    300px 134px,
-    300px 134px,
-    300px 179px,
-    300px 179px,
-    300px 179px,
-    300px 299px,
-    300px 299px,
-    300px 299px,
-    300px 215px,
-    300px 215px,
-    300px 215px,
-    300px 281px,
-    300px 281px,
-    300px 281px,
-    300px 158px,
-    300px 158px,
-    300px 158px,
-    300px 210px,
-    300px 210px,
-    300px 210px;
-  animation: mu-welcome-pattern-fall 150s linear infinite;
+  background: #000;
+  display: flex;
 }
 
-@keyframes mu-welcome-pattern-fall {
-  0% {
-    background-position:
-      0px 220px,
-      3px 220px,
-      151.5px 337.5px,
-      25px 24px,
-      28px 24px,
-      176.5px 150px,
-      50px 16px,
-      53px 16px,
-      201.5px 91px,
-      75px 224px,
-      78px 224px,
-      226.5px 350.5px,
-      100px 19px,
-      103px 19px,
-      251.5px 121px,
-      125px 120px,
-      128px 120px,
-      276.5px 187px,
-      150px 31px,
-      153px 31px,
-      301.5px 120.5px,
-      175px 235px,
-      178px 235px,
-      326.5px 384.5px,
-      200px 121px,
-      203px 121px,
-      351.5px 228.5px,
-      225px 224px,
-      228px 224px,
-      376.5px 364.5px,
-      250px 26px,
-      253px 26px,
-      401.5px 105px,
-      275px 75px,
-      278px 75px,
-      426.5px 180px;
-  }
+.mu-matrix-pattern {
+  position: relative;
+  width: 1000px;
+  height: 100%;
+  flex-shrink: 0;
+}
 
-  to {
-    background-position:
-      0px 6800px,
-      3px 6800px,
-      151.5px 6917.5px,
-      25px 13632px,
-      28px 13632px,
-      176.5px 13758px,
-      50px 5416px,
-      53px 5416px,
-      201.5px 5491px,
-      75px 17175px,
-      78px 17175px,
-      226.5px 17301.5px,
-      100px 5119px,
-      103px 5119px,
-      251.5px 5221px,
-      125px 8428px,
-      128px 8428px,
-      276.5px 8495px,
-      150px 9876px,
-      153px 9876px,
-      301.5px 9965.5px,
-      175px 13391px,
-      178px 13391px,
-      326.5px 13540.5px,
-      200px 14741px,
-      203px 14741px,
-      351.5px 14848.5px,
-      225px 18770px,
-      228px 18770px,
-      376.5px 18910.5px,
-      250px 5082px,
-      253px 5082px,
-      401.5px 5161px,
-      275px 6375px,
-      278px 6375px,
-      426.5px 6480px;
+.mu-matrix-column {
+  position: absolute;
+  top: -100%;
+  width: 20px;
+  height: 100%;
+  font-size: 16px;
+  line-height: 18px;
+  font-weight: bold;
+  animation: mu-matrix-fall linear infinite;
+  white-space: nowrap;
+}
+
+.mu-matrix-column::before {
+  content: "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  position: absolute;
+  top: 0;
+  left: 0;
+  background:linear-gradient(to top,#fff 0%,#fff 8%,#aaa 28%,#555 56%,#000 88%,transparent 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  writing-mode: vertical-lr;
+  letter-spacing: 1px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.mu-matrix-column:nth-child(1) {
+  left: 0px;
+  animation-delay: -15s;
+  animation-duration: 18s;
+}
+.mu-matrix-column:nth-child(2) {
+  left: 25px;
+  animation-delay: -19.200000000000003s;
+  animation-duration: 24s;
+}
+.mu-matrix-column:nth-child(3) {
+  left: 50px;
+  animation-delay: -10.8s;
+  animation-duration: 15s;
+}
+.mu-matrix-column:nth-child(4) {
+  left: 75px;
+  animation-delay: -17.4s;
+  animation-duration: 21s;
+}
+.mu-matrix-column:nth-child(5) {
+  left: 100px;
+  animation-delay: -9s;
+  animation-duration: 18s;
+}
+.mu-matrix-column:nth-child(6) {
+  left: 125px;
+  animation-delay: -22.799999999999997s;
+  animation-duration: 27s;
+}
+.mu-matrix-column:nth-child(7) {
+  left: 150px;
+  animation-delay: -12.600000000000001s;
+  animation-duration: 16.799999999999997s;
+}
+.mu-matrix-column:nth-child(8) {
+  left: 175px;
+  animation-delay: -16.200000000000003s;
+  animation-duration: 19.200000000000003s;
+}
+.mu-matrix-column:nth-child(9) {
+  left: 200px;
+  animation-delay: -20.4s;
+  animation-duration: 22.799999999999997s;
+}
+.mu-matrix-column:nth-child(10) {
+  left: 225px;
+  animation-delay: -11.399999999999999s;
+  animation-duration: 16.200000000000003s;
+}
+.mu-matrix-column:nth-child(11) {
+  left: 250px;
+  animation-delay: -21.6s;
+  animation-duration: 25.200000000000003s;
+}
+.mu-matrix-column:nth-child(12) {
+  left: 275px;
+  animation-delay: -13.799999999999999s;
+  animation-duration: 18.6s;
+}
+.mu-matrix-column:nth-child(13) {
+  left: 300px;
+  animation-delay: -18.6s;
+  animation-duration: 21.6s;
+}
+.mu-matrix-column:nth-child(14) {
+  left: 325px;
+  animation-delay: -15.600000000000001s;
+  animation-duration: 17.4s;
+}
+.mu-matrix-column:nth-child(15) {
+  left: 350px;
+  animation-delay: -22.200000000000003s;
+  animation-duration: 24.599999999999998s;
+}
+.mu-matrix-column:nth-child(16) {
+  left: 375px;
+  animation-delay: -16.799999999999997s;
+  animation-duration: 19.799999999999997s;
+}
+.mu-matrix-column:nth-child(17) {
+  left: 400px;
+  animation-delay: -19.799999999999997s;
+  animation-duration: 22.200000000000003s;
+}
+.mu-matrix-column:nth-child(18) {
+  left: 425px;
+  animation-delay: -13.200000000000001s;
+  animation-duration: 15.600000000000001s;
+}
+.mu-matrix-column:nth-child(19) {
+  left: 450px;
+  animation-delay: -23.4s;
+  animation-duration: 25.799999999999997s;
+}
+.mu-matrix-column:nth-child(20) {
+  left: 475px;
+  animation-delay: -14.399999999999999s;
+  animation-duration: 20.4s;
+}
+.mu-matrix-column:nth-child(21) {
+  left: 500px;
+  animation-delay: -10.2s;
+  animation-duration: 14.399999999999999s;
+}
+.mu-matrix-column:nth-child(22) {
+  left: 525px;
+  animation-delay: -21s;
+  animation-duration: 23.4s;
+}
+.mu-matrix-column:nth-child(23) {
+  left: 550px;
+  animation-delay: -12s;
+  animation-duration: 18s;
+}
+.mu-matrix-column:nth-child(24) {
+  left: 575px;
+  animation-delay: -24s;
+  animation-duration: 26.400000000000002s;
+}
+.mu-matrix-column:nth-child(25) {
+  left: 600px;
+  animation-delay: -9.600000000000001s;
+  animation-duration: 13.799999999999999s;
+}
+.mu-matrix-column:nth-child(26) {
+  left: 625px;
+  animation-delay: -18s;
+  animation-duration: 21s;
+}
+.mu-matrix-column:nth-child(27) {
+  left: 650px;
+  animation-delay: -22.799999999999997s;
+  animation-duration: 24s;
+}
+.mu-matrix-column:nth-child(28) {
+  left: 675px;
+  animation-delay: -15s;
+  animation-duration: 16.799999999999997s;
+}
+.mu-matrix-column:nth-child(29) {
+  left: 700px;
+  animation-delay: -19.200000000000003s;
+  animation-duration: 21.6s;
+}
+.mu-matrix-column:nth-child(30) {
+  left: 725px;
+  animation-delay: -16.200000000000003s;
+  animation-duration: 19.200000000000003s;
+}
+.mu-matrix-column:nth-child(31) {
+  left: 750px;
+  animation-delay: -10.8s;
+  animation-duration: 16.200000000000003s;
+}
+.mu-matrix-column:nth-child(32) {
+  left: 775px;
+  animation-delay: -21.6s;
+  animation-duration: 24.599999999999998s;
+}
+.mu-matrix-column:nth-child(33) {
+  left: 800px;
+  animation-delay: -12.600000000000001s;
+  animation-duration: 18.6s;
+}
+.mu-matrix-column:nth-child(34) {
+  left: 825px;
+  animation-delay: -20.4s;
+  animation-duration: 22.200000000000003s;
+}
+.mu-matrix-column:nth-child(35) {
+  left: 850px;
+  animation-delay: -16.799999999999997s;
+  animation-duration: 17.4s;
+}
+.mu-matrix-column:nth-child(36) {
+  left: 875px;
+  animation-delay: -22.200000000000003s;
+  animation-duration: 25.200000000000003s;
+}
+.mu-matrix-column:nth-child(37) {
+  left: 900px;
+  animation-delay: -13.799999999999999s;
+  animation-duration: 19.799999999999997s;
+}
+.mu-matrix-column:nth-child(38) {
+  left: 925px;
+  animation-delay: -11.399999999999999s;
+  animation-duration: 15s;
+}
+.mu-matrix-column:nth-child(39) {
+  left: 950px;
+  animation-delay: -21s;
+  animation-duration: 22.799999999999997s;
+}
+.mu-matrix-column:nth-child(40) {
+  left: 975px;
+  animation-delay: -15.600000000000001s;
+  animation-duration: 20.4s;
+}
+
+.mu-matrix-column:nth-child(odd)::before {
+  content: "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン123456789";
+}
+
+.mu-matrix-column:nth-child(even)::before {
+  content: "ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポヴァィゥェォャュョッABCDEFGHIJKLMNOPQRSTUVWXYZ";
+}
+
+.mu-matrix-column:nth-child(3n)::before {
+  content: "アカサタナハマヤラワイキシチニヒミリウクスツヌフムユルエケセテネヘメレオコソトノホモヨロヲン0987654321";
+}
+
+.mu-matrix-column:nth-child(4n)::before {
+  content: "ンヲロヨモホノトソコオレメヘネテセケエルユムフヌツスクウリミヒニチシキイワラヤマハナタサカア";
+}
+
+.mu-matrix-column:nth-child(5n)::before {
+  content: "ガザダバパギジヂビピグズヅブプゲゼデベペゴゾドボポヴァィゥェォャュョッ!@#$%^&*()_+-=[]{}|;:,.<>?";
+}
+
+@keyframes mu-matrix-fall {
+  0% {
+    transform: translateY(-10%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .mu-matrix-column {
+    font-size: 14px;
+    line-height: 16px;
+    width: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mu-matrix-column {
+    font-size: 12px;
+    line-height: 14px;
+    width: 15px;
   }
 }
 .mu-welcome-panel { position:relative; z-index:2; }
 .mu-welcome-copy { display:grid; gap:.35rem; text-wrap:balance; font-size:clamp(.9rem,3.5vw,1.05rem); line-height:1.4; }
 @media (prefers-reduced-motion:reduce) {
-  .mu-welcome-pattern { animation-play-state:paused; }
+  .mu-matrix-column { animation-play-state:paused; }
 }
 </style><style>.mu-entry-button:disabled { opacity:.45; cursor:wait; box-shadow:none; }</style><style>.crew-grid #elite-crew { --crew-neon: 242 250 255; }
 .crew-grid #rebel-crew { --crew-neon: 255 218 65; }
@@ -830,10 +938,10 @@ body { background: var(--black); color: var(--white); }
 }
 #audiciones .mu-crew-description { text-wrap:balance; overflow-wrap:anywhere; }
 #inscripciones .class-rate-reserve { display:grid; justify-items:center; text-align:center; }
-:root body #mu-welcome .mu-welcome-panel { width:min(100%,30rem); }
+:root body #mu-welcome .mu-welcome-panel { width:min(100%,48rem); }
 :root body #mu-welcome :is(.mu-crew-intro,.mu-entry-button) { width:100%; }
 #mu-welcome .mu-crew-intro-mark { min-width:0; align-content:start; }
-#mu-welcome .mu-crew-intro-shape { aspect-ratio:100/96; }
+#mu-welcome .mu-crew-intro-shape { width:100%; aspect-ratio:1; overflow:hidden; }
 @media (max-width:720px) {
   #audiciones .crew-list .crew-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   #audiciones .mu-crew-description { font-size:.8rem; }
@@ -902,7 +1010,218 @@ body { background: var(--black); color: var(--white); }
   #brasil .brasil-countdown { padding-inline:.45rem; }
   #brasil .brasil-countdown-grid { gap:.2rem; }
 }
-</style></head><body><dialog class="mu-welcome" id="mu-welcome" aria-label="Bienvenida a Modo Urbano"><div class="mu-welcome-pattern" aria-hidden="true"></div><div class="mu-welcome-panel"><div class="mu-crew-intro"><div class="mu-crew-intro-mark mu-crew-intro-mark--alpha"><svg class="mu-crew-intro-shape" viewBox="0 0 100 96" aria-hidden="true" focusable="false"><path class="mu-crew-intro-fill" fill-rule="evenodd" d="M47.5 16C29 16 5 37 5 58C5 72 15 80 29 80C43 80 54.5 72.5 63.7 62.5C66 73 72 80 81.6 80C88 80 93 77 95 73C79 75 79 67 72.7 49.3L92.2 18.5H76L67.4 32C63.8 22 57 16 47.5 16ZM44.6 22.9C53 22.9 55.8 32.6 58.3 46.2C50.6 58.6 38 72.4 28.4 72.4C21.3 72.4 18.9 66.6 18.9 60C18.9 44.9 32 22.9 44.6 22.9Z"/></svg><span>ALPHA</span></div><div class="mu-crew-intro-mark mu-crew-intro-mark--delta"><svg class="mu-crew-intro-shape" viewBox="0 0 100 96" aria-hidden="true" focusable="false"><path class="mu-crew-intro-fill" fill-rule="evenodd" d="M50 7 97 89H3Zm0 33L31 72h38Z"/></svg><span>DELTA</span></div><div class="mu-crew-intro-mark mu-crew-intro-mark--rebel"><svg class="mu-crew-intro-shape" viewBox="0 0 100 96" aria-hidden="true" focusable="false"><path class="mu-crew-intro-fill" fill-rule="evenodd" d="M14 8H63L86 26V46L71 60L93 88H71L50 62H32V88H14ZM32 25H57L68 34V40L58 46H32Z"/></svg><span>REBEL</span></div><div class="mu-crew-intro-mark mu-crew-intro-mark--elite"><svg class="mu-crew-intro-shape" viewBox="0 0 100 96" aria-hidden="true" focusable="false"><path class="mu-crew-intro-fill" fill-rule="evenodd" d="M14 8h72v17H33v14h41v17H33v15h53v17H14Z"/></svg><span>ÉLITE</span></div></div><div class="mu-welcome-copy"><p><strong>Cuatro equipos. Una misma pasión. Un nuevo nivel.</strong></p><p>¿De qué Crew vas a formar parte en 2027?</p></div><button type="button" class="mu-entry-button mu-spark-button"><img class="mu-crew-intro-logo" src="./public/logos/modo-urbano-2026-2027.png" alt="" width="384" height="384"><span class="mu-spark-label">Ingresar</span></button></div></dialog><audio id="mu-site-music" src="./public/somos-modo-urbano-remix.mp3" loop preload="none"></audio><button type="button" class="mu-music-toggle" id="mu-music-toggle" hidden>Activar música</button><script>
+</style></head><body><dialog class="mu-welcome" id="mu-welcome" aria-label="Bienvenida a Modo Urbano"><div class="mu-matrix-container" aria-hidden="true">
+  <div class="mu-matrix-pattern">
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+  </div>
+  <div class="mu-matrix-pattern">
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+  </div>
+  <div class="mu-matrix-pattern">
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+  </div>
+  <div class="mu-matrix-pattern">
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+  </div>
+  <div class="mu-matrix-pattern">
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+    <div class="mu-matrix-column"></div>
+  </div>
+</div><div class="mu-welcome-panel"><div class="mu-crew-intro"><div class="mu-crew-intro-mark mu-crew-intro-mark--alpha"><svg class="mu-crew-intro-shape" viewBox="43 38 635 605" aria-hidden="true" focusable="false"><defs><clipPath id="mu-emblem-alpha-crop"><polygon points="0,0 705,0 705,250 643,445 643,636 0,636"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-alpha-crop)"/></svg><span>ALPHA</span></div><div class="mu-crew-intro-mark mu-crew-intro-mark--elite"><svg class="mu-crew-intro-shape" viewBox="589 634 657 567" aria-hidden="true" focusable="false"><defs><clipPath id="mu-emblem-elite-crop"><polygon points="692,636 1254,636 1254,1254 602,1254 602,1055 591,1032 611,964 652,873 692,795"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-elite-crop)"/></svg><span>ÉLITE</span></div><div class="mu-crew-intro-mark mu-crew-intro-mark--rebel"><svg class="mu-crew-intro-shape" viewBox="6 634 640 567" aria-hidden="true" focusable="false"><defs><clipPath id="mu-emblem-rebel-crop"><polygon points="0,636 692,636 692,795 652,873 611,964 591,1032 602,1055 602,1254 0,1254"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-rebel-crop)"/></svg><span>REBEL</span></div><div class="mu-crew-intro-mark mu-crew-intro-mark--delta"><svg class="mu-crew-intro-shape" viewBox="633 34 613 605" aria-hidden="true" focusable="false"><defs><clipPath id="mu-emblem-delta-crop"><polygon points="705,0 1254,0 1254,636 643,636 643,445 705,250"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-delta-crop)"/></svg><span>DELTA</span></div></div><div class="mu-welcome-copy"><p><strong>Cuatro equipos. Una misma pasión. Un nuevo nivel.</strong></p><p>¿De qué Crew vas a formar parte en 2027?</p></div><button type="button" class="mu-entry-button mu-spark-button"><img class="mu-crew-intro-logo" src="./public/logos/modo-urbano-2026-2027.png" alt="" width="384" height="384"><span class="mu-spark-label">Ingresar</span></button></div></dialog><audio id="mu-site-music" src="./public/somos-modo-urbano-remix.mp3" loop preload="none"></audio><button type="button" class="mu-music-toggle" id="mu-music-toggle" hidden>Activar música</button><script>
 (() => {
   const welcome = document.querySelector("#mu-welcome");
   const enter = welcome.querySelector("button");
