@@ -170,32 +170,46 @@
   inset-inline-end: .65rem;
   inset-block-start: 50%;
   transform: translateY(-50%);
-}</style><style>.home-card-arrow > span { display: grid; place-items: center; } .home-card-arrow img { display: block; width: .95rem; height: .95rem; object-fit: contain; }</style><style>/* From Uiverse.io by Sourcesketch - https://uiverse.io/Sourcesketch/strange-catfish-68
-   MIT License, Copyright (c) Sourcesketch */
-.mu-goo-intro { position:relative; width:min(100%,280px); aspect-ratio:1; display:grid; place-items:center; }
-.mu-goo-filter { position:absolute; width:0; height:0; }
-.mu-goo-orbit { position:absolute; inset:0; display:grid; place-items:center; animation:mu-goo-spin 3.2s ease-in-out infinite both; }
-.mu-goo-cluster { position:absolute; inset:0; display:grid; place-items:center; filter:url(#mu-welcome-goo); }
-.mu-goo-orbit::before { content:""; position:absolute; inset:20%; background:conic-gradient(#003cff,#ff0000,#fff,#ffea00,#003cff); filter:blur(35px); border-radius:50%; animation:mu-goo-halo 3.2s ease infinite both; }
-.mu-goo-ball { position:absolute; width:23%; aspect-ratio:1; border-radius:50%; background:var(--ball); box-shadow:inset 0 0 9px #ffffff88,0 0 10px var(--ball),0 0 20px var(--ball); animation:mu-goo-ball 3.2s ease infinite both; }
-.mu-goo-ball:nth-child(1) { --ball:#003cff; --x:-29%; --y:-25%; }
-.mu-goo-ball:nth-child(2) { --ball:#ff0000; --x:0%; --y:-32%; }
-.mu-goo-ball:nth-child(3) { --ball:#000; --x:29%; --y:-17%; border:2px solid #fff; box-shadow:0 0 8px #fff; }
-.mu-goo-ball:nth-child(4) { --ball:#fff; --x:29%; --y:20%; }
-.mu-goo-ball:nth-child(5) { --ball:#ffea00; --x:-24%; --y:25%; }
-.mu-goo-logo { position:relative; width:66%; height:auto; object-fit:contain; filter:drop-shadow(0 0 12px #fff8); animation:mu-goo-logo 3.2s ease infinite both; }
-@keyframes mu-goo-ball {
-  0%, 12% { transform:scale(.95); }
-  38%, 62% { transform:translate(calc(var(--x) * 4),calc(var(--y) * 4)) scale(.58); }
-  82%, 100% { transform:scale(.32); }
+}</style><style>.home-card-arrow > span { display: grid; place-items: center; } .home-card-arrow img { display: block; width: .95rem; height: .95rem; object-fit: contain; }</style><style>.mu-crew-intro {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(.25rem,1.3vw,.65rem);
+  width:min(100%,28rem);
 }
-@keyframes mu-goo-spin { 0%,30% { transform:rotate(0); opacity:1; } 72% { transform:rotate(360deg); opacity:1; } 90%, 100% { transform:rotate(360deg); opacity:0; } }
-@keyframes mu-goo-halo { 0%,100% { opacity:0; } 45%,65% { opacity:.78; } }
-@keyframes mu-goo-logo {
-  0%,72% { opacity:0; clip-path:circle(0%); }
-  90%, 100% { opacity:1; clip-path:circle(72%); }
+.mu-crew-intro-logo {
+  flex:none;
+  width:2.1rem;
+  height:auto;
+  filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #4b8fff);
 }
-@media (prefers-reduced-motion:reduce) { .mu-goo-orbit { display:none; } .mu-goo-logo { animation:none; } }
+.mu-welcome-panel > .mu-entry-button {
+  width:min(100%,28rem);
+}
+.mu-welcome-panel > .mu-entry-button:is(:hover,:focus-visible) {
+  transform:none;
+}
+.mu-crew-intro-mark {
+  display:grid;
+  justify-items:center;
+  gap:.65rem;
+  padding:clamp(.35rem,1.4vw,.75rem) .15rem;
+  font-size:clamp(.62rem,2.5vw,.9rem);
+  background:#101010;
+  border-radius:.8rem;
+  font-weight:800;
+}
+.mu-crew-intro-mark--alpha { color:#ff2929; }
+.mu-crew-intro-mark--delta { color:#3589ff; }
+.mu-crew-intro-mark--rebel { color:#ffdc00; }
+.mu-crew-intro-mark--elite { color:#fff; }
+.mu-crew-intro-shape {
+  display:block;
+  width:min(78%,5.5rem);
+  height:auto;
+  overflow:visible;
+  filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 62%,transparent));
+}
+.mu-crew-intro-fill { fill:currentColor; }
 .mu-welcome[open] { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; display:grid; place-items:center; margin:0; padding:1rem; border:0; background:#080d11; color:#fff; }
 .mu-welcome::backdrop { background:#080d11; }
 body:has(.mu-welcome[open]) { overflow:hidden; }
@@ -205,18 +219,644 @@ body:has(.mu-welcome[open]) { overflow:hidden; }
 .mu-music-toggle { position:fixed; z-index:20; inset:auto 1rem 1rem auto; }
 .mu-music-toggle[hidden] { display:none; }
 </style><style>
-.mu-welcome[open], .mu-welcome::backdrop { background:#000; }</style><style>.mu-category-frame { position:fixed; inset:0; width:100%; height:100%; border:0; background:#080d11; z-index:19; } body.mu-category-open { overflow:hidden; } .mu-music-toggle { z-index:21; }</style><style>.mu-entry-button:disabled { opacity:.45; cursor:wait; box-shadow:none; }</style></head><body><dialog class="mu-welcome" id="mu-welcome" aria-label="Bienvenida a Modo Urbano"><div class="mu-welcome-panel"><div class="mu-goo-intro"><svg class="mu-goo-filter" aria-hidden="true" focusable="false"><defs><filter id="mu-welcome-goo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 21 -7" result="goo"/><feMerge><feMergeNode in="goo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg><div class="mu-goo-orbit" aria-hidden="true"><div class="mu-goo-cluster"><span class="mu-goo-ball"></span><span class="mu-goo-ball"></span><span class="mu-goo-ball"></span><span class="mu-goo-ball"></span><span class="mu-goo-ball"></span></div></div><img class="mu-goo-logo" src="./public/logos/modo-urbano-2026-2027.png" alt="Modo Urbano" width="384" height="384"></div><button type="button" class="mu-entry-button" disabled>Ingresar</button></div></dialog><audio id="mu-site-music" src="./public/somos-modo-urbano-remix.mp3" loop preload="none"></audio><button type="button" class="mu-music-toggle" id="mu-music-toggle" hidden>Activar música</button><script>
+.mu-welcome[open], .mu-welcome::backdrop { background:#000; }
+/* From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/quiet-snail-9
+MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem), SelfMadeSystem (SelfMadeSystem) */
+.mu-welcome-pattern::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: radial-gradient(
+    ellipse 1.5px 2px at 1.5px 50%,
+    #0000 0,
+    #0000 90%,
+    #000 100%
+  );
+  background-size: 25px 8px;
+}
+
+.mu-welcome-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .58;
+  width: 100%;
+  height: 100%;
+
+  background-color: #000;
+  background-image: radial-gradient(4px 100px at 0px 235px, #ff2929, #0000),
+    radial-gradient(4px 100px at 300px 235px, #ff2929, #0000),
+    radial-gradient(1.5px 1.5px at 150px 117.5px, #ff2929 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 252px, #3589ff, #0000),
+    radial-gradient(4px 100px at 300px 252px, #3589ff, #0000),
+    radial-gradient(1.5px 1.5px at 150px 126px, #3589ff 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 150px, #ffdc00, #0000),
+    radial-gradient(4px 100px at 300px 150px, #ffdc00, #0000),
+    radial-gradient(1.5px 1.5px at 150px 75px, #ffdc00 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 253px, #fff, #0000),
+    radial-gradient(4px 100px at 300px 253px, #fff, #0000),
+    radial-gradient(1.5px 1.5px at 150px 126.5px, #fff 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 204px, #ff2929, #0000),
+    radial-gradient(4px 100px at 300px 204px, #ff2929, #0000),
+    radial-gradient(1.5px 1.5px at 150px 102px, #ff2929 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 134px, #3589ff, #0000),
+    radial-gradient(4px 100px at 300px 134px, #3589ff, #0000),
+    radial-gradient(1.5px 1.5px at 150px 67px, #3589ff 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 179px, #ffdc00, #0000),
+    radial-gradient(4px 100px at 300px 179px, #ffdc00, #0000),
+    radial-gradient(1.5px 1.5px at 150px 89.5px, #ffdc00 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 299px, #fff, #0000),
+    radial-gradient(4px 100px at 300px 299px, #fff, #0000),
+    radial-gradient(1.5px 1.5px at 150px 149.5px, #fff 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 215px, #ff2929, #0000),
+    radial-gradient(4px 100px at 300px 215px, #ff2929, #0000),
+    radial-gradient(1.5px 1.5px at 150px 107.5px, #ff2929 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 281px, #3589ff, #0000),
+    radial-gradient(4px 100px at 300px 281px, #3589ff, #0000),
+    radial-gradient(1.5px 1.5px at 150px 140.5px, #3589ff 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 158px, #ffdc00, #0000),
+    radial-gradient(4px 100px at 300px 158px, #ffdc00, #0000),
+    radial-gradient(1.5px 1.5px at 150px 79px, #ffdc00 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 210px, #fff, #0000),
+    radial-gradient(4px 100px at 300px 210px, #fff, #0000),
+    radial-gradient(1.5px 1.5px at 150px 105px, #fff 100%, #0000 150%);
+  background-size:
+    300px 235px,
+    300px 235px,
+    300px 235px,
+    300px 252px,
+    300px 252px,
+    300px 252px,
+    300px 150px,
+    300px 150px,
+    300px 150px,
+    300px 253px,
+    300px 253px,
+    300px 253px,
+    300px 204px,
+    300px 204px,
+    300px 204px,
+    300px 134px,
+    300px 134px,
+    300px 134px,
+    300px 179px,
+    300px 179px,
+    300px 179px,
+    300px 299px,
+    300px 299px,
+    300px 299px,
+    300px 215px,
+    300px 215px,
+    300px 215px,
+    300px 281px,
+    300px 281px,
+    300px 281px,
+    300px 158px,
+    300px 158px,
+    300px 158px,
+    300px 210px,
+    300px 210px,
+    300px 210px;
+  animation: mu-welcome-pattern-fall 150s linear infinite;
+}
+
+@keyframes mu-welcome-pattern-fall {
+  0% {
+    background-position:
+      0px 220px,
+      3px 220px,
+      151.5px 337.5px,
+      25px 24px,
+      28px 24px,
+      176.5px 150px,
+      50px 16px,
+      53px 16px,
+      201.5px 91px,
+      75px 224px,
+      78px 224px,
+      226.5px 350.5px,
+      100px 19px,
+      103px 19px,
+      251.5px 121px,
+      125px 120px,
+      128px 120px,
+      276.5px 187px,
+      150px 31px,
+      153px 31px,
+      301.5px 120.5px,
+      175px 235px,
+      178px 235px,
+      326.5px 384.5px,
+      200px 121px,
+      203px 121px,
+      351.5px 228.5px,
+      225px 224px,
+      228px 224px,
+      376.5px 364.5px,
+      250px 26px,
+      253px 26px,
+      401.5px 105px,
+      275px 75px,
+      278px 75px,
+      426.5px 180px;
+  }
+
+  to {
+    background-position:
+      0px 6800px,
+      3px 6800px,
+      151.5px 6917.5px,
+      25px 13632px,
+      28px 13632px,
+      176.5px 13758px,
+      50px 5416px,
+      53px 5416px,
+      201.5px 5491px,
+      75px 17175px,
+      78px 17175px,
+      226.5px 17301.5px,
+      100px 5119px,
+      103px 5119px,
+      251.5px 5221px,
+      125px 8428px,
+      128px 8428px,
+      276.5px 8495px,
+      150px 9876px,
+      153px 9876px,
+      301.5px 9965.5px,
+      175px 13391px,
+      178px 13391px,
+      326.5px 13540.5px,
+      200px 14741px,
+      203px 14741px,
+      351.5px 14848.5px,
+      225px 18770px,
+      228px 18770px,
+      376.5px 18910.5px,
+      250px 5082px,
+      253px 5082px,
+      401.5px 5161px,
+      275px 6375px,
+      278px 6375px,
+      426.5px 6480px;
+  }
+}
+.mu-welcome-panel { position:relative; z-index:2; }
+@media (prefers-reduced-motion:reduce) {
+  .mu-welcome-pattern { animation-play-state:paused; }
+}
+</style><style>.mu-entry-button:disabled { opacity:.45; cursor:wait; box-shadow:none; }</style><style>.crew-grid #elite-crew { --crew-neon: 242 250 255; }
+.crew-grid #rebel-crew { --crew-neon: 255 218 65; }
+.crew-grid #delta-crew { --crew-neon: 58 141 255; }
+.crew-grid #alpha-crew { --crew-neon: 255 68 83; }
+:root body main .crew-grid :is(.crew-frame, .crew-info h3) {
+  box-shadow: 0 0 0 1px rgb(var(--crew-neon) / .55), 0 0 10px rgb(var(--crew-neon) / .22);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root body main .crew-grid :is(.crew-frame, .crew-info h3) {
+    animation: crew-neon-pulse 2.8s ease-in-out infinite alternate;
+  }
+  @keyframes crew-neon-pulse {
+    to { box-shadow: 0 0 0 1px rgb(var(--crew-neon) / .95), 0 0 19px rgb(var(--crew-neon) / .62); }
+  }
+}</style><style>:root body main .crew-grid :is(.crew-frame, .crew-info h3) { animation:none; transform:none; }</style><style>/* Fondo y controles compartidos por las páginas públicas. */
+body, .paper, .marquee, .brasil, .signup-preview.registration,
+.registration.registration-page, .audition-section .auditions,
+.class-rate, .class-rate-pack, .class-rate-reserve, .audition-quiz,
+.brasil-countdown, .workshop-gallery, .media-dialog {
+  background: var(--black);
+  color: var(--white);
+  color-scheme: dark;
+}
+.registration-page .index, .audition-section .index, .brasil > .index,
+.class-learning h3, .class-rates h3, .brasil-countdown .mono {
+  color: var(--electric);
+}
+:root body :is(.action, .text-link, .registration-page-top > a, .close-button,
+  .video-toggle, .marquee button, .workshop-gallery-actions button,
+  .gallery-controls button, .quiz-actions button, .quiz-crew, .media-dialog summary),
+:root body .audition-section .audition-entry .audition-neon {
+  background: var(--gold-metal);
+  color: var(--black);
+  border-color: var(--electric);
+}
+:root body :is(.text-link, .registration-page-top > a) {
+  padding: .55rem .8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+}
+:root body :is(.action, .text-link, .registration-page-top > a, .close-button,
+  .video-toggle, .marquee button, .workshop-gallery-actions button,
+  .gallery-controls button, .quiz-actions button, .quiz-crew, .media-dialog summary):hover,
+:root body .audition-section .audition-entry .audition-neon:hover {
+  background: #ffdf9a;
+  color: var(--black);
+}
+.workshop-gallery-strip button::before { background: #aa7930; }
+.workshop-gallery-strip button:is(:hover, :focus-visible, [aria-current="true"])::before {
+  background: var(--gold-metal);
+}</style><style>/*
+ * From Uiverse.io by Spacious74 - https://uiverse.io/Spacious74/helpless-tiger-55
+ * MIT License, Copyright (c) Spacious74 (VishalS)
+ */
+:root body :is(
+  button:not(.workshop-gallery-strip button), summary.action, a.action, a.text-link,
+  .registration-page-top > a, .crew-page-top > a.text-link,
+  .audition-section .audition-entry .audition-neon
+) {
+  cursor: pointer;
+  position: relative;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  color: #fff;
+  background:
+    radial-gradient(circle 60px at 0% 100%, #00e1ff1a, #0000ff11, transparent) padding-box,
+    radial-gradient(circle 80px at 80% -50%, #777, #0f1111) padding-box,
+    radial-gradient(circle 60px at 0% 100%, #3fe9ff, #0000ff80, transparent) border-box,
+    radial-gradient(circle 80px at 80% -10%, #fff, #181b1b) border-box;
+  box-shadow: -6px 8px 23px #0051ff2d, 5px -3px 20px #ffffff26;
+  animation: none;
+}
+:root body :is(
+  button:not(.workshop-gallery-strip button), summary.action, a.action, a.text-link,
+  .registration-page-top > a, .crew-page-top > a.text-link,
+  .audition-section .audition-entry .audition-neon
+):is(:hover, :focus-visible) {
+  color: #fff;
+  border-color: transparent;
+  background:
+    radial-gradient(circle 60px at 0% 100%, #00e1ff1a, #0000ff11, transparent) padding-box,
+    radial-gradient(circle 80px at 80% -50%, #777, #0f1111) padding-box,
+    radial-gradient(circle 60px at 0% 100%, #3fe9ff, #0000ff80, transparent) border-box,
+    radial-gradient(circle 80px at 80% -10%, #fff, #181b1b) border-box;
+}
+:root body button:disabled { cursor: default; opacity: .55; }
+:root body .workshop-gallery-actions button { border-radius: 50%; }
+:root body .workshop-gallery-strip button::before { background: #5b747a; }
+:root body .workshop-gallery-strip button:is(:hover, :focus-visible, [aria-current="true"])::before {
+  background: #a5f4ff;
+  box-shadow: 0 0 8px #3fe9ffa0;
+}</style><style>:root {
+  --black: #080b0d;
+  --white: #f5faff;
+  --electric: #9deeff;
+  --muted: #aabec8;
+  --line: #293b45;
+  --gold-metal: linear-gradient(115deg, #84d6e9, #f0fbff 43%, #99e6f7 72%, #79c3dc);
+  --glass-panel: radial-gradient(ellipse at 80% -40%, #62707680, transparent 64%),
+    radial-gradient(ellipse at 0% 105%, #0e3c56, transparent 62%),
+    #101518;
+}
+body { background: var(--black); color: var(--white); }
+.marquee { border-block: 1px solid var(--line); background: linear-gradient(110deg, #0b171e, #13191d 62%, #0a1014); }
+.marquee-run i { color: var(--electric); }
+.hero-title .title-line:nth-child(2) > span,
+.class-rates h2 {
+  background-image: linear-gradient(175deg, #f7feff 6%, #b9f2ff 42%, #66cde8 76%, #a0edfa);
+}
+.class-rate, .class-rate-pack, .class-rate-reserve, .audition-section .auditions,
+.audition-quiz, .workshop-gallery, .brasil-countdown, .media-dialog {
+  background: var(--glass-panel);
+  border-color: #395360;
+  box-shadow: inset 0 1px 0 #e1f7ff24, 0 12px 35px #02080e88;
+}
+.class-rate-pack, .brasil-countdown { border-color: #72b5cb; box-shadow: inset 0 1px 0 #d4f5ff3d, 0 0 24px #0051ff29; }
+.brasil-countdown-unit {
+  background: radial-gradient(ellipse at 80% -10%, #ffffff4d, transparent 57%),
+    radial-gradient(ellipse at 0% 100%, #12648b, transparent 72%), #111a20;
+  border-color: #72b5cb;
+  color: var(--white);
+}
+.brasil-countdown-unit span { color: var(--electric); }
+.registration.registration-page .registration-row > div:first-child {
+  background: linear-gradient(100deg, #07436452, #12191c);
+}
+.audition-section .auditions h1 { filter: drop-shadow(0 0 .4rem #3fe9ff45); }
+.workshop-gallery-controls { border-color: var(--line); }
+.workshop-gallery-count { background: #081218ec; border-color: #bef1ff55; }
+.crew-frame, .editorial-video { box-shadow: 0 0 0 1px #28414d, 0 12px 24px #0006; }
+:focus-visible { outline-color: #9deeff; }</style><style>:root body main :is(h1, h2, h3, h4, .display):not(.sr-only) {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: .48em .66em;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  background:
+    radial-gradient(ellipse at 84% -35%, #60717b55, transparent 65%) padding-box,
+    radial-gradient(ellipse at 0% 110%, #15415a80, transparent 66%) padding-box,
+    linear-gradient(#151d22, #0a1115) padding-box,
+    linear-gradient(130deg, #4dbad5, #253c4b 32%, #84939c 80%, #344b58) border-box;
+  color: var(--white);
+  -webkit-text-fill-color: currentColor;
+  box-shadow: inset 0 1px 0 #e0f5ff22, 0 6px 16px #0051ff20;
+  font-size: var(--framed-title-size, clamp(1.04rem, 2vw, 1.45rem));
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.17;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+:root body main :is(h1, h2.display, h3.display) {
+  --framed-title-size: clamp(1.4rem, 3.4vw, 2.65rem);
+}
+:root body main .hero-title { --framed-title-size: clamp(1.5rem, 3.9vw, 3rem); }
+:root body main .crew-info h3 { --framed-title-size: clamp(1rem, 2.1vw, 1.45rem); }
+:root body main .class-rates h2,
+:root body main .brasil-countdown h4 { --framed-title-size: clamp(1.22rem, 2.7vw, 1.9rem); }
+:root body main .hero-title .title-line:nth-child(2) > span {
+  -webkit-text-fill-color: transparent;
+}
+:root body main .audition-section .auditions h1 { filter: none; }
+:root body main .class-rates h2 { display: table; }
+:root body main .class-rate-price { line-height: 1.05; }
+@media (max-width: 760px) {
+  :root body main :is(h1, h2.display, h3.display) {
+    --framed-title-size: clamp(1.25rem, 5vw, 1.85rem);
+  }
+  :root body main .hero-title { --framed-title-size: clamp(1.15rem, 5.2vw, 1.8rem); }
+  :root body main .class-rates h2 { margin-inline: auto; }
+}</style><style>@media (prefers-reduced-motion: no-preference) {
+  .pricing-savings {
+    animation: pricing-savings-glow 4s ease-in-out infinite;
+  }
+}
+@keyframes pricing-savings-glow {
+  0%, 100% { translate: 0 0; filter: hue-rotate(0deg); }
+  50% { translate: 0 -3px; filter: hue-rotate(42deg); }
+}</style><style>/* From Uiverse.io by Cobp - https://uiverse.io/Cobp/popular-gecko-2
+   MIT License, Copyright (c) Cobp (Fabio Cobb) */
+.class-rates-grid:has(> .mu-price-card) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.class-rates-grid:has(> .mu-price-card) > :not(.mu-price-card) { grid-column:1 / -1; }
+.mu-price-card { --mu-price-gradient:linear-gradient(45deg,#3847a9,#216bab 40%,#7fd0f0 65%,#4d57b5); display:flex; flex-direction:column; min-width:0; padding:4px; border-radius:2rem; background:var(--mu-price-gradient); }
+.mu-price-card-heading { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.85rem 1.1rem; color:#fff; background:#0c19384d; border-radius:1.75rem 1.75rem 0 0; }
+.mu-price-card-heading h3 { font-weight:800; font-size:clamp(1rem,2.5vw,1.2rem); }
+.mu-price-card-content { flex:1; display:flex; flex-direction:column; gap:.75rem; padding:clamp(1rem,3vw,1.6rem); border-radius:1.75rem; background:#111a20; color:#f5fbff; }
+.mu-price-card-content .class-rate-price { font-size:clamp(2rem,6vw,3rem); }
+@media(max-width:680px){ .class-rates-grid:has(> .mu-price-card) { grid-template-columns:minmax(0,1fr); } }</style><style>#audiciones > h1.display { margin-bottom:1.35rem; }</style><style>
+/* From Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/fast-badger-70
+   MIT License, Copyright (c) MuhammadHasann (Muhammad Hasan) */
+@property --mu-badger-angle { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+:root body main .mu-badger-card {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  gap:.85rem;
+  min-width:0;
+  padding:clamp(1.05rem,3vw,1.8rem);
+  border:1px solid #73559b;
+  border-radius:1rem;
+  background:
+    radial-gradient(ellipse at 0 100%, #6127a3a8, transparent 64%),
+    radial-gradient(ellipse at 100% 100%, #9b2c836e, transparent 55%),
+    radial-gradient(ellipse at 48% 110%, #b98df075, transparent 65%),
+    #171420;
+  box-shadow:inset 0 -12px 24px #ffffff15;
+  color:#fff;
+}
+.mu-badger-card::before {
+  content:"";
+  position:absolute;
+  inset:-1px;
+  padding:2px;
+  pointer-events:none;
+  border-radius:inherit;
+  background:conic-gradient(from var(--mu-badger-angle,0deg),transparent 62%,#ce8aff 91%,#ffe0ff 96%,transparent);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+
+:root body main .mu-badger-card .audition-info { width:100%; max-width:none; display:grid; gap:.8rem; }
+:root body main .mu-badger-card .date { justify-self:start; margin:0; border:0; padding:0; font-weight:800; }
+.mu-badger-card .mu-badger-divider { margin:0; border:0; height:1px; width:100%; background:#e6d4ff55; }
+:root body main .mu-badger-card :is(.competition-requirements,.mu-regular-benefits) { display:grid; gap:.55rem; padding:0; margin:0; list-style:none; }
+.mu-badger-card :is(.competition-requirements,.mu-regular-benefits) > li,.mu-badger-card .mu-badger-detail { position:relative; padding-inline-start:1.6rem; }
+.mu-badger-card :is(.competition-requirements,.mu-regular-benefits) > li::before,.mu-badger-card .mu-badger-detail::before {
+  content:"✓" / "";
+  display:inline-grid;
+  place-items:center;
+  position:absolute; inset-inline-start:0; inset-block-start:.18em; width:1.05rem;
+  height:1.05rem;
+  border-radius:50%;
+  background:#bf82ff;
+  color:#190d27;
+  font:900 .74rem/1 system-ui,sans-serif;
+}
+.mu-badger-card .mu-price-card-heading,.mu-badger-card .mu-price-card-content { background:none; border-radius:0; padding:0; }
+:root body main .mu-badger-card .mu-price-card-heading h3 { margin:0; padding:0; background:none; border:0; box-shadow:none; }
+.mu-badger-card .mu-price-card-content { gap:.65rem; }
+@media(prefers-reduced-motion:no-preference) {
+  .mu-badger-card::before { animation:mu-badger-border 8s linear infinite; }
+}
+@keyframes mu-badger-border { to { --mu-badger-angle:360deg; } }
+</style><style>
+/* From Uiverse.io by Thomas-Cabrit - https://uiverse.io/Thomas-Cabrit/helpless-penguin-80
+   MIT License, Copyright (c) Thomas-Cabrit (Thomas) */
+.mu-crew-perspective { perspective:900px; }
+.mu-crew-holo { position:relative; transform-style:preserve-3d; }
+.mu-crew-holo::before,.mu-crew-holo::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1px solid rgb(var(--crew-neon, 255 255 255) / .55);
+  border-radius:.8rem;
+  background:linear-gradient(120deg,rgb(var(--crew-neon, 255 255 255) / .2),transparent 65%);
+  box-shadow:0 0 18px rgb(var(--crew-neon, 255 255 255) / .35);
+  pointer-events:none;
+}
+.mu-crew-holo::before { transform:translateZ(-54px); opacity:.20; }
+.mu-crew-holo::after { transform:translateZ(-26px); opacity:.42; }
+:root body main .crew-grid .mu-crew-holo > .crew-frame { transform:translateZ(0); }
+@media(prefers-reduced-motion:no-preference) {
+  .mu-crew-holo { animation:mu-crew-wobble 6.2s ease-in-out infinite; }
+}
+@keyframes mu-crew-wobble {
+  0%,100% { transform:rotateX(12deg) rotateY(-15deg); }
+  50% { transform:rotateX(15deg) rotateY(15deg); }
+}
+</style><style>.mu-regular-join { margin-block-start:1.5rem; } .mu-regular-join p { margin-block-start:.7rem; }</style><style>
+:root body main :is(#audiciones,#inscripciones) .mu-section-title.display {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:min(100%,34rem);
+  min-height:5.6rem;
+  margin:0 auto 1.35rem;
+  padding:.85rem 1.15rem;
+  border:1px solid #416b7e;
+  border-radius:.7rem;
+  color:#f5faff;
+  background:linear-gradient(155deg,#142838,#0e151a);
+  box-shadow:0 0 .85rem #42caff18;
+  font-size:clamp(1.25rem,4vw,2.45rem);
+  line-height:1.17;
+  text-align:center;
+  text-transform:uppercase;
+}
+</style><style>
+/* From Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/mean-bird-62
+   MIT License, Copyright (c) Jhey - https://twitter.com/jh3yy/status/1639001228985225228, MuhammadHasann (Muhammad Hasan) */
+@property --mu-spark-angle { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+.mu-spark-button {
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.6rem;
+  max-width:100%;
+  min-height:3rem;
+  padding:.85rem clamp(.85rem,4vw,1.8rem);
+  border-radius:999px;
+  background:#20192a;
+  color:#fff;
+  box-shadow:inset 0 1px 1px #ffffff65,0 4px 12px #0009;
+  font-weight:900;
+  text-align:center;
+  text-decoration:none;
+  text-transform:uppercase;
+  transition:transform .3s ease,background .3s ease,box-shadow .3s ease;
+}
+:is(.mu-spark-button,.mu-spark-title)::before {
+  content:"";
+  position:absolute;
+  inset:-2px;
+  padding:2px;
+  border-radius:inherit;
+  pointer-events:none;
+  background:conic-gradient(from var(--mu-spark-angle),#76529d 0%,#76529d 65%,#be83ff 86%,#fff 97%,#76529d);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+:root body main :is(#audiciones,#inscripciones) .mu-section-title.display.mu-spark-title {
+  position:relative;
+  isolation:isolate;
+  gap:.65rem;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:radial-gradient(ellipse at 50% 125%,#613c8a,transparent 70%),#20192a;
+  box-shadow:inset 0 1px 1px #ffffff65,0 4px 16px #0009;
+}
+.mu-spark-title > span { min-width:0; }
+.mu-spark-button:is(:hover,:focus-visible) {
+  color:#fff;
+  background:radial-gradient(ellipse at 50% 110%,#9560d6,transparent 68%),#54298d;
+  box-shadow:0 0 1.3rem #a067fa8c,inset 0 1px 1px #ffffff88;
+}
+.mu-spark-button:focus-visible { outline:2px solid #fff; outline-offset:5px; }
+.mu-spark-icon { flex:none; width:1.65rem; height:1.65rem; }
+.mu-spark-icon path { transform-box:fill-box; transform-origin:center; }
+.mu-spark-label { min-width:0; }
+@media (prefers-reduced-motion:no-preference) {
+  :is(.mu-spark-button,.mu-spark-title)::before { animation:mu-spark-turn 2s linear infinite; }
+  .mu-spark-icon path { animation:mu-spark-twinkle 1.5s ease-in-out infinite; }
+  .mu-spark-icon path:nth-child(2) { animation-delay:.35s; }
+  .mu-spark-icon path:nth-child(3) { animation-delay:.7s; }
+  .mu-spark-button:is(:hover,:focus-visible) { transform:scale(1.04); }
+  .mu-spark-button:active { transform:scale(1); }
+}
+@keyframes mu-spark-turn { to { --mu-spark-angle:360deg; } }
+@keyframes mu-spark-twinkle { 0%,65%,100% { transform:scale(1); } 32% { transform:scale(1.2); } }
+</style><style>.mu-entry-button.mu-spark-button { border:0; } .mu-entry-button.mu-spark-button:disabled { transform:none; } .mu-entry-button.mu-spark-button:disabled::before,.mu-entry-button.mu-spark-button:disabled .mu-spark-icon path { animation-play-state:paused; }</style><style>.crew-info .mu-crew-description { margin:.55rem 0 0; color:rgb(var(--crew-neon)); font-size:.9rem; line-height:1.45; }</style><style>
+/* Alineación de la portada y las secciones de inscripción. */
+:root body main > :is(#audiciones,#inscripciones),
+:root body .footer {
+  width:min(100%,76rem);
+  margin-inline:auto;
+  padding-inline:clamp(1rem,4vw,3rem);
+}
+:root body main > :is(#audiciones,#inscripciones) {
+  min-height:0;
+  padding-block:clamp(2.5rem,6vw,5rem);
+}
+:root body main #inscripciones .class-learning {
+  width:100%;
+  max-width:none;
+  text-align:start;
+}
+#inscripciones .mu-regular-join > p {
+  max-width:65ch;
+  margin-inline:auto;
+}
+:root body main :is(#audiciones,#inscripciones) .mu-section-title.display,
+:root body main #encuesta-audiciones,
+:root body main #reserva-whatsapp {
+  width:min(100%,36rem);
+  min-height:clamp(4.6rem,10vw,6.5rem);
+  padding:.7rem .9rem;
+  font-size:clamp(1.2rem,3.9vw,2.2rem);
+  border-radius:999px;
+}
+.mu-section-title .mu-spark-icon,
+#encuesta-audiciones .mu-spark-icon,
+#reserva-whatsapp .mu-spark-icon { width:clamp(1rem,3vw,1.65rem); height:auto; }
+#encuesta-audiciones,
+#reserva-whatsapp {
+  box-sizing:border-box;
+  line-height:1.17;
+  text-wrap:balance;
+  background:#080808;
+}
+#encuesta-audiciones::before,
+#reserva-whatsapp::before {
+  background:conic-gradient(from var(--mu-spark-angle),#1d62ff,#ffdc00,#ff2929,#080808,#fff,#1d62ff);
+  box-shadow:inset 0 0 0 1px #ffffff70;
+}
+#encuesta-audiciones:is(:hover,:focus-visible),
+#reserva-whatsapp:is(:hover,:focus-visible) {
+  background:#151515;
+  box-shadow:0 0 1rem #3589ff55;
+  transform:none;
+}
+#reserva-whatsapp { box-shadow:0 0 .6rem #ffffff44, -0.25rem 0 .9rem #245bff77, .25rem 0 .9rem #ff292966, 0 .24rem .7rem #ffdc0055; }
+#audiciones .crew-list .crew-grid {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:1fr;
+  gap:clamp(.7rem,2vw,1.4rem);
+}
+#audiciones .crew-grid > .crew { display:flex; flex-direction:column; min-width:0; }
+#audiciones .crew-info { flex:1; display:block; text-align:center; }
+:root body main #audiciones .crew-info h3.display {
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:3.2rem;
+  font-size:clamp(.83rem,1.9vw,1.3rem);
+}
+#audiciones .mu-crew-description { text-wrap:balance; overflow-wrap:anywhere; }
+#inscripciones .class-rate-reserve { display:grid; justify-items:center; text-align:center; }
+:root body #mu-welcome .mu-welcome-panel { width:min(100%,30rem); }
+:root body #mu-welcome :is(.mu-crew-intro,.mu-entry-button) { width:100%; }
+#mu-welcome .mu-crew-intro-mark { min-width:0; align-content:start; }
+#mu-welcome .mu-crew-intro-shape { aspect-ratio:100/96; }
+@media (max-width:720px) {
+  #audiciones .crew-list .crew-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #audiciones .mu-crew-description { font-size:.8rem; }
+}
+@media (max-width:560px) {
+  #inscripciones .class-rate-reserve > a, #encuesta-audiciones,
+#reserva-whatsapp { width:100%; }
+  #inscripciones .class-rate-reserve > a { justify-content:center; }
+  #mu-welcome .mu-crew-intro-mark { font-size:.65rem; }
+}
+
+</style><style>
+.mu-audition-requirements {
+  width:min(100%,65ch);
+  margin:1rem auto 1.5rem;
+  text-align:start;
+}
+.mu-audition-requirements > p { margin-block:.75rem; }
+.mu-audition-requirements > ul { list-style:disc; padding-inline-start:1.3rem; }
+.mu-audition-requirements li + li { margin-block-start:.5rem; }
+</style></head><body><dialog class="mu-welcome" id="mu-welcome" aria-label="Bienvenida a Modo Urbano"><div class="mu-welcome-pattern" aria-hidden="true"></div><div class="mu-welcome-panel"><div class="mu-crew-intro"><div class="mu-crew-intro-mark mu-crew-intro-mark--alpha"><svg class="mu-crew-intro-shape" viewBox="0 0 100 96" aria-hidden="true" focusable="false"><path class="mu-crew-intro-fill" fill-rule="evenodd" d="M50 7 97 89H78l-9-16H31l-9 16H3Zm0 32L39 59h22Z"/></svg><span>ALPHA</span></div><div class="mu-crew-intro-mark mu-crew-intro-mark--delta"><svg class="mu-crew-intro-shape" viewBox="0 0 100 96" aria-hidden="true" focusable="false"><path class="mu-crew-intro-fill" fill-rule="evenodd" d="M50 7 97 89H3Zm0 33L31 72h38Z"/></svg><span>DELTA</span></div><div class="mu-crew-intro-mark mu-crew-intro-mark--rebel"><svg class="mu-crew-intro-shape" viewBox="0 0 100 96" aria-hidden="true" focusable="false"><path class="mu-crew-intro-fill" fill-rule="evenodd" d="M14 8H63L86 26V46L71 60L93 88H71L50 62H32V88H14ZM32 25H57L68 34V40L58 46H32Z"/></svg><span>REBEL</span></div><div class="mu-crew-intro-mark mu-crew-intro-mark--elite"><svg class="mu-crew-intro-shape" viewBox="0 0 100 96" aria-hidden="true" focusable="false"><path class="mu-crew-intro-fill" fill-rule="evenodd" d="M14 8h72v17H33v14h41v17H33v15h53v17H14Z"/></svg><span>ÉLITE</span></div></div><button type="button" class="mu-entry-button mu-spark-button"><img class="mu-crew-intro-logo" src="./public/logos/modo-urbano-2026-2027.png" alt="" width="384" height="384"><span class="mu-spark-label">Ingresar</span></button></div></dialog><audio id="mu-site-music" src="./public/somos-modo-urbano-remix.mp3" loop preload="none"></audio><button type="button" class="mu-music-toggle" id="mu-music-toggle" hidden>Activar música</button><script>
 (() => {
   const welcome = document.querySelector("#mu-welcome");
   const enter = welcome.querySelector("button");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  function enableEntry() {
-    enter.disabled = false;
-    if (welcome.open && document.activeElement === welcome) enter.focus();
-  }
-  welcome.querySelector(".mu-goo-logo").addEventListener("animationiteration", enableEntry, { once: true });
-  if (reducedMotion.matches) enableEntry();
-  reducedMotion.addEventListener("change", event => { if (event.matches) enableEntry(); });
   const audio = document.querySelector("#mu-site-music");
   const toggle = document.querySelector("#mu-music-toggle");
   const update = () => { toggle.textContent = audio.paused ? "Activar música" : "Silenciar música"; };
@@ -232,13 +872,55 @@ body:has(.mu-welcome[open]) { overflow:hidden; }
   enter.addEventListener("click", () => { playMusic(); reveal(); });
   welcome.addEventListener("cancel", event => { event.preventDefault(); });
   toggle.addEventListener("click", () => { if (audio.paused) playMusic(); else audio.pause(); });
-  if (location.hash === "#menu-categorias") {
+  if (["#menu-categorias", "#audiciones"].includes(location.hash)) {
     toggle.hidden = false;
   } else {
     welcome.showModal();
   }
 })();
-</script><div hidden=""><!--$--><!--/$--></div><a class="skip-link" href="#contenido">Saltar al contenido</a><div class="preloader" data-preloader="true" aria-hidden="true"><div class="loader-content"><div class="loader-mask"><div data-loader-logo="true"><img alt="Modo Urbano" loading="lazy" width="384" height="384" decoding="async" data-nimg="1" class="official-logo" style="color:transparent" src="./public/logos/modo-urbano-2026-2027.png"/></div></div><span class="loader-rule" data-loader-rule="true"></span></div></div><span class="motion-cursor" aria-hidden="true"></span><main id="contenido" tabindex="-1"><section class="hero" id="inicio" tabindex="-1" aria-label="Temporada 2027"><div class="hero-stage"><div class="hero-shade"></div><video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" src="./public/videos/competencia-trenque-lauquen.mp4"></video></div></section><div id="menu-categorias"></div><section class="section signup-preview signup-competition" id="quienes-somos" tabindex="-1"><a class="home-card-link" href="vista-local/quienes-somos.html"><h2 class="display">QUIÉNES SOMOS<span class="home-card-arrow" aria-hidden="true"><span><img src="./public/logos/modo-urbano-2026-2027.png" alt="" width="18" height="18" /></span></span></h2></a></section><section class="section signup-preview registration" id="inscripciones" tabindex="-1"><a class="home-card-link" target="_blank" rel="noopener" href="vista-local/inscripciones.html"><h2 class="display">CLASES REGULARES<span class="home-card-arrow" aria-hidden="true"><span><img src="./public/logos/modo-urbano-2026-2027.png" alt="" width="18" height="18" /></span></span></h2></a></section><section class="section signup-preview signup-competition" id="audiciones" tabindex="-1"><a class="home-card-link" target="_blank" rel="noopener" href="vista-local/competencia.html"><h2 class="display">CREWS COMPETENCIA<span class="home-card-arrow" aria-hidden="true"><span><img src="./public/logos/modo-urbano-2026-2027.png" alt="" width="18" height="18" /></span></span></h2></a></section><section class="section signup-preview signup-competition" id="brasil" tabindex="-1"><a class="home-card-link" href="vista-local/brasil.html"><h2 class="display">RUMBO A BRASIL 2027<span class="home-card-arrow" aria-hidden="true"><span><img src="./public/logos/modo-urbano-2026-2027.png" alt="" width="18" height="18" /></span></span></h2></a></section><section id="noticias" tabindex="-1" aria-labelledby="noticias-title"><h2 class="sr-only" id="noticias-title">Noticias</h2><article class="section signup-preview signup-competition" id="workshop-2026" tabindex="-1"><a class="home-card-link" href="vista-local/workshop-2026.html"><h2 class="display">WORKSHOP 2026/2027<span class="home-card-arrow" aria-hidden="true"><span><img src="./public/logos/modo-urbano-2026-2027.png" alt="" width="18" height="18" /></span></span></h2></a><span id="zoe-dominguez"></span></article><article class="section signup-preview signup-competition" id="musica" tabindex="-1"><a class="home-card-link" href="vista-local/musica.html"><h2 class="display">ESCUCHAR NUESTRA MÚSICA<span class="home-card-arrow" aria-hidden="true"><span><img src="./public/logos/modo-urbano-2026-2027.png" alt="" width="18" height="18" /></span></span></h2></a></article><article class="section signup-preview signup-competition" id="redes-sociales" tabindex="-1"><a class="home-card-link" href="vista-local/redes-sociales.html"><h2 class="display">REDES SOCIALES<span class="home-card-arrow" aria-hidden="true"><span><img src="./public/logos/modo-urbano-2026-2027.png" alt="" width="18" height="18" /></span></span></h2></a></article></section></main><footer class="section footer"><div class="footer-bottom"><a class="text-link" href="#inicio">Volver al inicio</a></div></footer><!--$--><!--/$--><script>(function controls() {
+</script><div hidden=""><!--$--><!--/$--></div><a class="skip-link" href="#contenido">Saltar al contenido</a><div class="preloader" data-preloader="true" aria-hidden="true"><div class="loader-content"><div class="loader-mask"><div data-loader-logo="true"><img alt="Modo Urbano" loading="lazy" width="384" height="384" decoding="async" data-nimg="1" class="official-logo" style="color:transparent" src="./public/logos/modo-urbano-2026-2027.png"/></div></div><span class="loader-rule" data-loader-rule="true"></span></div></div><span class="motion-cursor" aria-hidden="true"></span><main id="contenido" tabindex="-1"><section class="hero" id="inicio" tabindex="-1" aria-label="Temporada 2027"><div class="hero-stage"><div class="hero-shade"></div><video class="hero-video" muted loop playsinline preload="auto" aria-hidden="true" src="./public/videos/competencia-trenque-lauquen.mp4"></video></div></section><div id="menu-categorias"></div><section class="section audition-section registration-page" id="audiciones" tabindex="-1"><h1 class="display mu-section-title mu-spark-title"><svg class="mu-spark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M15 5l1.5 4.5L21 11l-4.5 1.5L15 17l-1.5-4.5L9 11l4.5-1.5z"/><path d="M6 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M6.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>Crews de Competencia 2027</span></h1><div class="auditions mu-badger-card"><div class="audition-info">
+  <p class="mono date">Próximamente · Audiciones 2027</p>
+  <p>Un espacio destinado a quienes desean llevar su pasión por la danza a un nuevo nivel, superar sus propios límites y potenciar su crecimiento artístico. Una propuesta de formación y entrenamiento de alto rendimiento, donde la disciplina, el compromiso y la excelencia son fundamentales para representar a Modo Urbano en competencias y escenarios.</p>
+  <hr class="mu-badger-divider">
+  <ul class="competition-requirements">
+    <li>Mayor exigencia técnica, física y artística.</li>
+    <li>Disciplina, responsabilidad y compromiso.</li>
+    <li>Precisión coreográfica, sincronización y trabajo en equipo.</li>
+    <li>Desarrollo de la interpretación y presencia escénica.</li>
+    <li>Entrenamiento intensivo y preparación para competencias.</li>
+    <li>Nuevos desafíos y experiencias artísticas.</li>
+  </ul>
+</div></div><div class="crew-list" id="competencia" tabindex="-1"><h2 class="display mu-section-title mu-spark-title"><svg class="mu-spark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M15 5l1.5 4.5L21 11l-4.5 1.5L15 17l-1.5-4.5L9 11l4.5-1.5z"/><path d="M6 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M6.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>Nuestras Crews 2027</span></h2><div class="crew-grid"><article class="crew" id="elite-crew"><div class="mu-crew-perspective"><div class="mu-crew-holo"><div class="crew-frame"><div class="photo" data-photo="true"><img alt="Retrato de Élite Crew" loading="lazy" decoding="async" data-nimg="fill" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="(max-width: 620px) 90vw, (max-width: 1050px) 45vw, 22vw" src="./public/elite-crew/retrato.webp"/></div></div></div></div><div class="crew-info"><div><span class="mono">Juvenil</span><h3 class="display">ÉLITE CREW</h3><p class="mu-crew-description">Excelencia · Precisión · Compromiso</p></div></div></article><article class="crew" id="rebel-crew"><div class="mu-crew-perspective"><div class="mu-crew-holo"><div class="crew-frame"><div class="photo" data-photo="true"><img alt="Retrato de Rebel Crew" loading="lazy" decoding="async" data-nimg="fill" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="(max-width: 620px) 90vw, (max-width: 1050px) 45vw, 22vw" src="./public/rebel-crew/retrato.webp"/></div></div></div></div><div class="crew-info"><div><span class="mono">Infantil</span><h3 class="display">REBEL CREW</h3><p class="mu-crew-description">Actitud · Libertad · Autenticidad</p></div></div></article><article class="crew" id="delta-crew"><div class="mu-crew-perspective"><div class="mu-crew-holo"><div class="crew-frame"><div class="photo" data-photo="true"><img alt="Retrato de Delta Crew" loading="lazy" decoding="async" data-nimg="fill" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="(max-width: 620px) 90vw, (max-width: 1050px) 45vw, 22vw" src="./public/delta-crew/retrato.webp"/></div></div></div></div><div class="crew-info"><div><span class="mono">Juvenil</span><h3 class="display">DELTA CREW</h3><p class="mu-crew-description">Cambio · Evolución · Adaptación</p></div></div></article><article class="crew" id="alpha-crew"><div class="mu-crew-perspective"><div class="mu-crew-holo"><div class="crew-frame"><div class="photo" data-photo="true"><img alt="Retrato de Alpha Crew" loading="lazy" decoding="async" data-nimg="fill" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="(max-width: 620px) 90vw, (max-width: 1050px) 45vw, 22vw" src="./public/alpha-crew/retrato.webp"/></div></div></div></div><div class="crew-info"><div><span class="mono">Infantil</span><h3 class="display">ALPHA CREW</h3><p class="mu-crew-description">Liderazgo · Fuerza · Determinación</p></div></div></article></div><div style="margin-top:2rem;text-align:center">
+  <h2 class="display mu-section-title mu-spark-title"><svg class="mu-spark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M15 5l1.5 4.5L21 11l-4.5 1.5L15 17l-1.5-4.5L9 11l4.5-1.5z"/><path d="M6 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M6.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>¿Cómo formar parte?</span></h2>
+  <div class="mu-audition-requirements">
+  <h3>Audiciones – Crews de Competencia</h3>
+  <p>El ingreso a nuestras Crews de Competencia se realizará únicamente mediante audición.</p>
+  <p><strong>Requisitos excluyentes</strong></p>
+  <ul>
+    <li>Ser alumna/o activo de Modo Urbano con un mínimo de 1 mes de antigüedad como alumna/o regular.</li>
+    <li>La convocatoria es exclusiva para alumnas/os del estudio, sin excepciones (no podrán presentarse personas externas ni quienes tengan menos de un mes de cursada regular).</li>
+  </ul>
+</div>
+  <p><strong>Cuatro equipos. Una misma pasión. Un nuevo nivel.</strong></p>
+  <p style="margin:.5rem 0 1rem">¿De qué Crew vas a formar parte en 2027?</p>
+  <a id="encuesta-audiciones" class="mu-spark-button" href="vista-local/encuesta-audiciones.html" target="_blank" rel="noopener"><svg class="mu-spark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M15 5l1.5 4.5L21 11l-4.5 1.5L15 17l-1.5-4.5L9 11l4.5-1.5z"/><path d="M6 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M6.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span class="mu-spark-label">Completar encuesta de audición</span><span class="sr-only"> (abre en una pestaña nueva)</span></a></div></div></section>
+<section class="section registration registration-page" id="inscripciones" tabindex="-1"><h2 class="display mu-section-title mu-spark-title"><svg class="mu-spark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M15 5l1.5 4.5L21 11l-4.5 1.5L15 17l-1.5-4.5L9 11l4.5-1.5z"/><path d="M6 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M6.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>Clases Regulares 2027</span></h2><div class="class-learning mu-badger-card"><p class="lead">Un espacio destinado a quienes desean aprender, disfrutar y crecer a través de la danza. Nuestra propuesta se centra en la formación de reggaetón y danzas urbanas, potenciando las habilidades de cada bailarín, respetando sus tiempos de aprendizaje y fomentando la confianza, la creatividad y la expresión artística.</p><hr class="mu-badger-divider"><ul class="mu-regular-benefits">
+    <li>Formación en reggaetón y diferentes estilos de danzas urbanas.</li>
+    <li>Desarrollo de la técnica, coordinación y musicalidad.</li>
+    <li>Aprendizaje de nuevas coreografías y estilos.</li>
+    <li>Desarrollo de la confianza y expresión corporal.</li>
+    <li>Compañerismo y trabajo en equipo.</li>
+    <li>Participación en presentaciones, shows y experiencias artísticas.</li>
+    <li>Formación progresiva según la edad y el nivel de cada grupo.</li>
+  </ul></div>
+<div class="class-learning mu-regular-join">
+  <h3 class="display mu-section-title mu-spark-title"><svg class="mu-spark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M15 5l1.5 4.5L21 11l-4.5 1.5L15 17l-1.5-4.5L9 11l4.5-1.5z"/><path d="M6 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M6.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>¿Cómo formar parte?</span></h3>
+  <p>No es necesario contar con experiencia previa, sino tener ganas de aprender, disfrutar y crecer a través de la danza.</p>
+  <p>En 2027, nuestros grupos estarán categorizados para brindar una formación acorde a cada etapa de aprendizaje, con cupos limitados.</p>
+  <p><strong>Aprendé, disfrutá, evolucioná y descubrí tu potencial.</strong></p>
+  <p>¡Viví la experiencia de ser parte de Modo Urbano!</p>
+</div>
+<section class="class-rates" aria-label="Reserva de clases regulares"><div class="class-rate-reserve"><div><h3>¡Reservá tu lugar ya!</h3><p><strong>Cupos limitados.</strong> Escribinos y asegurá tu lugar para empezar a bailar con Modo Urbano.</p></div><a id="reserva-whatsapp" class="mu-spark-button" href="https://wa.me/1126949206" target="_blank" rel="noopener noreferrer"><svg class="mu-spark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M15 5l1.5 4.5L21 11l-4.5 1.5L15 17l-1.5-4.5L9 11l4.5-1.5z"/><path d="M6 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M6.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span class="mu-spark-label">Reservá tu lugar por WhatsApp <span aria-hidden="true">↗</span></span></a></div></section></section></main><footer class="section footer"><div class="footer-bottom"><a class="text-link" href="#inicio">Volver al inicio</a></div></footer><!--$--><!--/$--><script>(function controls() {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const video = document.querySelector(".hero-video");
   if (video) {
@@ -249,6 +931,8 @@ body:has(.mu-welcome[open]) { overflow:hidden; }
     };
     video.addEventListener("playing", sync);
     video.addEventListener("pause", sync);
+    const welcome = document.querySelector("#mu-welcome");
+    welcome?.querySelector(".mu-entry-button")?.addEventListener("click", update);
     reduce.addEventListener("change", update);
     update();
   }
@@ -322,48 +1006,4 @@ body:has(.mu-welcome[open]) { overflow:hidden; }
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(gallery);
   setInterval(() => { if (playing && visible && !gesture && !document.hidden) select(index + 1); }, 4200);
   updatePlayback();
-})();</script><iframe id="mu-category-frame" class="mu-category-frame" title="Categoría de Modo Urbano" hidden></iframe>
-<script>
-(() => {
-  const frame = document.querySelector("#mu-category-frame");
-  const main = document.querySelector("body > main");
-  const footer = document.querySelector("body > footer");
-  let opened = false;
-  function showCategory(url, label) {
-    opened = true;
-    document.body.classList.add("mu-category-open");
-    if (main) main.inert = true;
-    if (footer) footer.inert = true;
-    frame.title = label;
-    frame.hidden = false;
-    frame.src = url;
-    frame.focus();
-  }
-  function showMenu() {
-    opened = false;
-    frame.hidden = true;
-    document.body.classList.remove("mu-category-open");
-    if (main) main.inert = false;
-    if (footer) footer.inert = false;
-    document.querySelector("#menu-categorias").scrollIntoView();
-    document.querySelector("#quienes-somos .home-card-link")?.focus({ preventScroll: true });
-  }
-  document.addEventListener("click", event => {
-    const link = event.target.closest(".home-card-link");
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    history.pushState({ muCategory: link.href, muLabel: link.textContent.trim() }, "");
-    showCategory(link.href, link.textContent.trim());
-  });
-  addEventListener("message", event => {
-    if (opened && event.source === frame.contentWindow && event.data === "mu-return-menu") {
-      showMenu();
-      history.replaceState(null, "", "#menu-categorias");
-    }
-  });
-  addEventListener("popstate", event => {
-    if (event.state?.muCategory) showCategory(event.state.muCategory, event.state.muLabel);
-    else if (opened) showMenu();
-  });
-})();
-</script></body></html>
+})();</script></body></html>
