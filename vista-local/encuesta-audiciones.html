@@ -106,7 +106,7 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
 .mu-wizard [data-step] { min-width:0; margin:0; border:0; padding:0; }
 .mu-date { display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:.5rem; }
 .mu-date select { min-width:0; }
-.mu-wizard-nav { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }</style></head><body><main class="section registration-page mu-wizard"><div class="registration-page-top"><a href="competencia.html">Volver a grupos de competencia</a></div><h1 class="display">Encuesta de audición 2027</h1><p id="mu-progress" tabindex="-1" aria-live="polite">Etapa 1 de 7</p><section class="audition-quiz" aria-label="Encuesta"><div class="quiz-flow"><form id="solicitud-local" novalidate>
+.mu-wizard-nav { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem; }</style></head><body><main class="section registration-page mu-wizard"><div class="registration-page-top"><a href="competencia.html">Volver a grupos de competencia</a></div><h1 class="display">Encuesta de audición 2027</h1><p id="mu-progress" tabindex="-1" aria-live="polite">Etapa 1 de 7</p><section class="audition-quiz" aria-label="Encuesta"><div class="quiz-flow"><form id="solicitud-local" novalidate><p>Modo Urbano usará estos datos para gestionar la audición y contactar a la participante o a su mayor a cargo.</p>
       <div data-step><div class="mu-brutal"><input id="local-name" name="name" autocomplete="name" required minlength="2" maxlength="100"><label for="local-name">Nombre y apellido</label></div></div>
       <div data-step hidden>
   <p>Elegí tu fecha de nacimiento para calcular tu edad de competencia.</p>
@@ -137,7 +137,7 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
 </div>
 <div data-step hidden><label for="local-notes">Comentarios (opcional)</label>
       <textarea id="local-notes" name="notes" rows="3" maxlength="400"></textarea>
-      <p>WhatsApp se abre con tus respuestas para que puedas revisar y enviar el mensaje al estudio.</p></div>
+      <p>Primero guardamos tu inscripción. Después se abre WhatsApp con tus respuestas para que puedas revisar y enviar el mensaje al estudio.</p></div>
       <div class="mu-wizard-nav"><button class="action" type="button" data-back hidden>Anterior</button><button class="action mu-marquee-action" type="button" data-next>Continuar</button><button class="action mu-marquee-action action-bright" hidden type="submit" disabled><span class="mu-action-label">Enviar solicitud por WhatsApp</span></button>
       </div><p role="status"></p>
     </form></div></section></main><script>const cutoff = "2027-08-01"; (function setupLocalAudition(competitionAge, categoryFor, crews, whatsappUrl) {
@@ -167,9 +167,26 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
   }
 
   birthDate.addEventListener("input", updateCrewOptions);
-  form.addEventListener("submit", event => {
+  const attemptKey = "mu-audition-2027-attempt";
+  const savedKey = "mu-audition-2027-saved";
+  function sessionValue(key, value) {
+    try {
+      if (value !== undefined) sessionStorage.setItem(key, value);
+      else return sessionStorage.getItem(key);
+    } catch { return null; }
+  }
+  let attemptId = sessionValue(attemptKey);
+  let savedId = sessionValue(savedKey);
+  let sending = false;
+  let saveModule;
+  form.addEventListener("submit", async event => {
     event.preventDefault();
+    if (sending || savedId) return;
     if (current < steps.length - 1) { advance(); return; }
+    if (navigator.onLine === false) {
+      status.textContent = "Estás sin conexión. Volvé a intentar al conectarte.";
+      return;
+    }
     const values = new FormData(form);
     const name = values.get("name").trim();
     const date = values.get("birthDate");
@@ -197,10 +214,52 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
     ].join("\r\n");
     const url = new URL(whatsappUrl);
     url.searchParams.set("text", text);
-    window.open(url.href, "_blank", "noopener,noreferrer");
-    status.textContent = "Revisá la solicitud y tocá Enviar en WhatsApp.";
+    sending = true;
+    submit.disabled = true;
+    back.disabled = true;
+    status.textContent = "Guardando tu inscripción…";
+    let popup;
+    try {
+      attemptId ||= crypto.randomUUID();
+      sessionValue(attemptKey, attemptId);
+      // Reserve a tab during the user gesture, but navigate only after Firestore acknowledges.
+      popup = window.open("", "_blank");
+      if (popup) {
+        popup.opener = null;
+        popup.document.title = "Guardando inscripción";
+        popup.document.body.textContent = "Guardando tu inscripción…";
+      }
+      saveModule ??= import("../public/save-audition.mjs").catch(error => {
+        saveModule = null;
+        throw error;
+      });
+      const { saveAudition } = await saveModule;
+      await saveAudition(values, attemptId);
+      savedId = attemptId;
+      sessionValue(savedKey, savedId);
+      status.textContent = "Inscripción guardada. Identificador: " + savedId + ". ";
+      const link = document.createElement("a");
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Abrir WhatsApp";
+      status.append(link);
+      if (popup && !popup.closed) {
+        try { popup.location.replace(url.href); } catch { popup.close(); }
+      }
+    } catch (error) {
+      if (popup && !popup.closed) popup.close();
+      status.textContent = error.code === "permission-denied"
+        ? "No pudimos confirmar el guardado. Si el error continúa, consultá al estudio e indicá este código: " + attemptId
+        : error.code || error instanceof TypeError
+          ? "No pudimos guardar la inscripción. Revisá tu conexión y volvé a intentar."
+          : error.message;
+    } finally {
+      sending = false;
+      if (!savedId) submit.disabled = back.disabled = false;
+    }
   });
-  submit.disabled = false;
+  submit.disabled = Boolean(savedId);
 const steps = [...form.querySelectorAll("[data-step]")];
 const dateParts = [...form.querySelectorAll("[data-date]")];
 const [day, month, year] = dateParts;
@@ -215,6 +274,7 @@ function showStep(index, focus = true) {
   submit.hidden = !next.hidden;
   back.hidden = index === 0;
   progress.textContent = "Etapa " + (index + 1) + " de " + steps.length;
+  if (savedId) status.textContent = "Ya guardaste esta inscripción. Identificador: " + savedId;
   if (focus) progress.focus();
 }
 function syncDate() {

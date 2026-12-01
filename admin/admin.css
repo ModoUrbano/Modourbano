@@ -1,0 +1,22 @@
+:root{color-scheme:dark;font:16px/1.45 system-ui,sans-serif;background:#080b0d;color:#eef9ff;--line:#315263;--accent:#93edff}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0} main{max-width:90rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1,h2,p{margin:0} h1{font-size:clamp(1.5rem,4vw,2.4rem)} h2{font-size:1.15rem}
+.top,.toolbar{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.top img{object-fit:contain} .top button,.toolbar p{margin-inline-end:auto} .top button{margin-inline-start:auto;margin-inline-end:0}
+#notice,#edit-error{margin-block:1rem;color:var(--accent)} #notice:empty,#edit-error:empty{margin:0}
+.panel,.metric,dialog{background:linear-gradient(145deg,#162630,#10161b);border:1px solid var(--line);border-radius:1rem;padding:1rem}
+.login{max-width:28rem;margin:2rem auto;display:grid;gap:1rem}
+.metrics,.stats,.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.8rem}
+.metric strong{display:block;color:var(--accent);font-size:1.85rem}
+.stats,.panel,.metrics{margin-block:1rem}.stats ul{padding-inline-start:1.1rem;margin-bottom:0}
+.filters{margin-block:1rem} label{display:grid;align-content:start;gap:.3rem;font-weight:650}
+input,select,textarea,button{font:inherit;border:1px solid var(--line);border-radius:.55rem;padding:.62rem .75rem;color:inherit;background:#0b1116;min-width:0}
+textarea{min-height:5rem;resize:vertical} button,.table-scroll a{color:var(--accent)} button{cursor:pointer;font-weight:700}
+button:disabled{opacity:.6;cursor:wait} button:hover:not(:disabled){border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.table-scroll{overflow:auto;max-height:65vh;margin-top:1rem} table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:.6rem;border-bottom:1px solid var(--line);min-width:7rem}
+th{position:sticky;top:0;background:#15232c} td{white-space:pre-wrap;overflow-wrap:anywhere;max-width:18rem} td:last-child{min-width:11rem} td button,td a{display:block;margin-bottom:.35rem}
+dialog{color:inherit;width:min(44rem,calc(100% - 2rem));max-height:90vh} dialog::backdrop{background:#000b}
+@media(max-width:520px){.top button{margin-inline-start:0}.toolbar p{flex-basis:100%}}
