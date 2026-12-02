@@ -18,8 +18,8 @@ export function validateAudition(values) {
   const notes = get("notes");
   if (name.length < 2 || name.length > 100 || !/^\S+(?: +\S+)+$/u.test(name)) throw Error("Ingresá tu nombre y apellido.");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== birthDate) throw Error("Revisá la fecha de nacimiento.");
-  const age = 2027 - date.getUTCFullYear() - Number(birthDate.slice(5) > "08-01");
-  if (age < 10 || age > 18) throw Error("La convocatoria es de 10 a 18 años al 1 de agosto de 2027.");
+  const age = 2027 - date.getUTCFullYear();
+  if (age < 10 || age > 18) throw Error("La convocatoria admite a quienes cumplen entre 10 y 18 años durante 2027.");
   const division = age < 14 ? "Infantil" : "Juvenil";
   if (!Object.hasOwn(groups, crewId) || groups[crewId][1] !== division) throw Error("Elegí un grupo de tu categoría.");
   if (!experiences.includes(experience)) throw Error("Seleccioná una opción de experiencia.");

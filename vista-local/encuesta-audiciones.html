@@ -128,7 +128,9 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
 </style></head><body><main class="section registration-page mu-wizard"><div class="registration-page-top"><a href="../index.html#audiciones">Volver a Crews de Competencia</a></div><div id="mu-audition-steps"><h1 class="display">Encuesta de audición 2027</h1><p id="mu-progress" tabindex="-1" aria-live="polite">Etapa 1 de 7</p><section class="audition-quiz" aria-label="Encuesta"><div class="quiz-flow"><form id="solicitud-local" novalidate><p>Modo Urbano usará estos datos para gestionar la audición y contactar a la participante o a su mayor a cargo.</p>
       <div data-step><div class="mu-brutal"><input id="local-name" name="name" autocomplete="name" required minlength="2" maxlength="100"><label for="local-name">Nombre y apellido</label></div></div>
       <div data-step hidden>
-  <p>Elegí tu fecha de nacimiento para calcular tu edad de competencia.</p>
+  <p>Elegí tu fecha de nacimiento. La encuesta admite a quienes cumplen entre 10 y 18 años durante 2027.</p>
+  <p><strong>Edad de competencia 2027.</strong> Para la categoría de competencia se toma la edad que cumplís durante el año calendario 2027, aunque tu cumpleaños sea después de la audición o de la competencia.</p>
+  <p><strong>Ejemplo.</strong> Si cumplís 18 años en junio de 2027, tu edad de competencia es 18 durante toda la temporada, incluso si competís antes de tu cumpleaños.</p>
   <div class="mu-date">
     <select data-date aria-label="Día de nacimiento" required><option value="">Día</option></select>
     <select data-date aria-label="Mes de nacimiento" required><option value="">Mes</option><option value="01">Enero</option><option value="02">Febrero</option><option value="03">Marzo</option><option value="04">Abril</option><option value="05">Mayo</option><option value="06">Junio</option><option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select>
@@ -173,7 +175,7 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
     <a class="action mu-marquee-action action-bright" id="mu-audition-whatsapp" target="_blank" rel="noopener noreferrer"><span class="mu-action-label">CONTINUAR A WHATSAPP</span></a>
     <a class="action action-dark" href="../index.html#menu-categorias">VOLVER AL INICIO</a>
   </div>
-</section></main><script>const cutoff = "2027-08-01"; (function setupLocalAudition(competitionAge, categoryFor, crews, whatsappUrl) {
+</section></main><script>(function setupLocalAudition(competitionAge, categoryFor, crews, whatsappUrl) {
   const form = document.querySelector("#solicitud-local");
   const birthDate = form.elements.birthDate;
   const crew = form.elements.crewId;
@@ -194,9 +196,9 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
     if (available.some(group => group.id === previous)) crew.value = previous;
     crew.disabled = false;
     year.setCustomValidity(birthDate.value && !available.length
-      ? "La convocatoria es de 10 a 18 años al 1 de agosto de 2027."
+      ? "La convocatoria admite a quienes cumplen entre 10 y 18 años durante 2027."
       : "");
-    status.textContent = division ? age + " años al 1 de agosto de 2027 · " + division : "Ingresá tu fecha de nacimiento para habilitar los grupos de tu categoría.";
+    status.textContent = division ? age + " años en 2027 · Grupo de audición: " + division : "Ingresá tu fecha de nacimiento para habilitar los grupos de tu categoría.";
   }
 
   birthDate.addEventListener("input", updateCrewOptions);
@@ -237,7 +239,7 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
       "Modo Urbano · Solicitud de audición 2027",
       "Nombre y apellido: " + name,
       "Fecha de nacimiento: " + date.split("-").reverse().join("/"),
-      "Edad al 1 de agosto de 2027: " + age + " años",
+      "Edad que cumple en 2027: " + age + " años",
       "Grupo: " + group.name + " · " + division,
       "Experiencia: " + values.get("experience"),
       "Número de contacto: " + values.get("phone").trim(),
@@ -308,7 +310,7 @@ function syncDate() {
   document.querySelector("#mu-age").textContent = birthDate.value ? status.textContent : "";
   status.textContent = "";
 }
-for (let n = 2017; n >= 2008; n--) year.add(new Option(n, n));
+for (let n = 2017; n >= 2009; n--) year.add(new Option(n, n));
 dateParts.forEach(part => part.addEventListener("change", syncDate));
 function advance() {
   for (const field of steps[current].querySelectorAll('input[type="tel"]')) {
@@ -334,8 +336,8 @@ syncDate();
 })(function competitionAge(birthDate        ) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) return null;
   const date = new Date(birthDate + "T00:00:00Z");
-  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== birthDate || birthDate > cutoff) return null;
-  return 2027 - date.getUTCFullYear() - Number(birthDate.slice(5) > cutoff.slice(5));
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== birthDate) return null;
+  return 2027 - date.getUTCFullYear();
 }, function categoryFor(age               ) {
   if (age === null) return null;
   if (age >= 10 && age <= 13) return "Infantil";
