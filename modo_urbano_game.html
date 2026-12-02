@@ -353,6 +353,7 @@
             </div>
 
             <p id="final-player" class="mb-5 break-words text-lg font-bold text-white"></p>
+            <p class="mb-4 text-sm font-semibold text-cyan-300">Hacele screenshot a tu resultado y compartí tu resultado, urbanera.</p>
             <!-- Mensaje Alentador Personalizado -->
             <div class="bg-gradient-to-r from-purple-900/40 to-pink-900/40 border border-pink-500/30 p-4 sm:p-5 rounded-2xl mb-7 max-w-lg mx-auto">
                 <p id="encouraging-message" class="text-sm sm:text-base text-gray-100 font-medium leading-relaxed italic">
@@ -360,7 +361,7 @@
                 </p>
             </div>
 
-            <p class="mb-2 text-base font-bold text-white">Gracias por aprender jugando</p><p class="mb-4 text-sm font-semibold text-cyan-300">Compartí tu resultado</p><div class="flex flex-wrap justify-center gap-4"><button type="button" onclick="downloadResult()" class="btn-urban w-full sm:w-auto px-6 py-4 rounded-2xl font-urban font-black text-white cursor-pointer"><i class="fa-solid fa-download mr-2" aria-hidden="true"></i> DESCARGAR IMAGEN</button><button onclick="startGame()" class="btn-urban w-full sm:w-auto px-10 py-4 rounded-2xl font-urban font-black text-base sm:text-lg tracking-wider uppercase text-white cursor-pointer">
+            <p class="mb-2 text-base font-bold text-white">Gracias por aprender jugando</p><div class="flex flex-wrap justify-center gap-4"><button onclick="startGame()" class="btn-urban w-full sm:w-auto px-10 py-4 rounded-2xl font-urban font-black text-base sm:text-lg tracking-wider uppercase text-white cursor-pointer">
                 <i class="fa-solid fa-rotate-right mr-2"></i> VOLVER A INTENTARLO
             </button></div>
         </section>
@@ -560,23 +561,53 @@
         // SINTETIZADOR DE SONIDO (TONE.JS)
         // ==========================================
         let synth = null;
-        function initAudio() {
-            if (!synth && typeof Tone !== 'undefined') {
-                Tone.start();
+        let wheelClick = null;
+        let musicTimer = null;
+
+        function stopGameMusic() {
+            clearInterval(musicTimer);
+            musicTimer = null;
+        }
+
+        function startGameMusic() {
+            stopGameMusic();
+            let step = 0;
+            const bass = ['C2', null, null, 'C2', null, 'G2', null, 'Bb2'];
+            musicTimer = setInterval(() => {
+                if (!synth || document.hidden || Tone.getContext().state !== 'running') return;
+                const note = bass[step % bass.length];
+                if (note) synth.triggerAttackRelease(note, 0.13, Tone.now(), 0.12);
+                if (step % 2 === 1) synth.triggerAttackRelease('G4', 0.03, Tone.now(), 0.045);
+                step++;
+            }, 312.5);
+        }
+
+        async function initAudio() {
+            if (typeof Tone === 'undefined') return;
+            await Tone.start();
+            if (!synth) {
                 synth = new Tone.PolySynth(Tone.Synth).toDestination();
                 synth.volume.value = -8;
             }
         }
 
-        function playSound(type) {
+        async function playSound(type) {
             try {
-                initAudio();
+                await initAudio();
                 if (!synth) return;
+
                 const now = Tone.now();
                 if (type === 'spin') {
-                    synth.triggerAttackRelease("C4", "16n", now);
-                    synth.triggerAttackRelease("E4", "16n", now + 0.08);
-                    synth.triggerAttackRelease("G4", "16n", now + 0.16);
+                    wheelClick ??= new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.002, decay: 0.014, sustain: 0, release: 0.012 }
+                    }).toDestination();
+                    wheelClick.volume.value = -15;
+                    for (let tick = 0; tick < 25; tick++) {
+                        const fraction = tick / 24;
+                        const offset = 0.65 * fraction + 1.45 * fraction ** 3;
+                        wheelClick.triggerAttackRelease(tick % 2 ? 'G5' : 'C6', 0.016, now + offset, 0.62 - fraction * 0.26);
+                    }
                 } else if (type === 'correct') {
                     synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
                     synth.triggerAttackRelease(["G5", "C6"], "4n", now + 0.15);
@@ -629,7 +660,8 @@
             const display = document.getElementById('player-display');
             display.textContent = name;
             display.classList.remove('hidden');
-            initAudio();
+            initAudio().catch(() => {});
+            startGameMusic();
             score = 0;
             lives = 3;
             correctAnswers = 0;
@@ -805,37 +837,8 @@
             }
         }
 
-        function downloadResult() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 1080;
-            canvas.height = 720;
-            const ctx = canvas.getContext('2d');
-            const background = ctx.createLinearGradient(0, 0, 1080, 720);
-            background.addColorStop(0, '#1c1034');
-            background.addColorStop(1, '#390b29');
-            ctx.fillStyle = background;
-            ctx.fillRect(0, 0, 1080, 720);
-            ctx.strokeStyle = '#ff3ca7';
-            ctx.lineWidth = 5;
-            ctx.strokeRect(36, 36, 1008, 648);
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 54px Arial';
-            ctx.fillText('MODO URBANO TRIVIA', 540, 155, 930);
-            ctx.font = 'bold 46px Arial';
-            ctx.fillText(document.getElementById('final-player').textContent, 540, 300, 910);
-            ctx.fillStyle = '#52f0ff';
-            ctx.font = 'bold 112px Arial';
-            ctx.fillText(document.getElementById('final-score').textContent + ' PTS', 540, 495, 900);
-            const link = document.createElement('a');
-            link.download = 'modo-urbano-resultado.png';
-            link.href = canvas.toDataURL('image/png');
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-        }
-
         function endGame(completedAll) {
+            stopGameMusic();
             clearInterval(timerInterval);
             showScreen('screen-end');
             document.getElementById('final-score').textContent = score;
