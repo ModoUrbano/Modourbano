@@ -172,7 +172,7 @@
   transform: translateY(-50%);
 }</style><style>.home-card-arrow > span { display: grid; place-items: center; } .home-card-arrow img { display: block; width: .95rem; height: .95rem; object-fit: contain; }</style><style>.mu-crew-intro {
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.18fr) repeat(2,minmax(0,1fr));
   gap:clamp(.25rem,1.3vw,.65rem);
   width:min(100%,28rem);
 }
@@ -1049,7 +1049,41 @@ body { background: var(--black); color: var(--white); }
   #brasil .brasil-countdown-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   #brasil .brasil-countdown-unit span { font-size:.65rem; }
 }
-</style></head><body><dialog class="mu-welcome" id="mu-welcome" aria-label="Bienvenida a Modo Urbano"><div class="mu-matrix-container" aria-hidden="true">
+</style><style>
+.mu-entry-form { display:grid; justify-items:center; gap:.65rem; width:100%; }
+.mu-entry-form label { font-weight:800; }
+.mu-entry-form input {
+  width:min(100%,18rem);
+  padding:.65rem .8rem;
+  border:1px solid #a591d8;
+  border-radius:.75rem;
+  background:#111;
+  color:#fff;
+  text-align:center;
+}
+.mu-entry-form input[aria-invalid="true"] { border-color:#ff8a8a; }
+#mu-entry-error { color:#ffb6b6; }
+</style><style>
+.mu-welcome-champion {
+  position:relative;
+  align-self:center;
+  width:100%;
+  justify-self:center;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .mu-welcome-champion img { animation:mu-champion-pulse 3.6s ease-in-out infinite; }
+}
+@keyframes mu-champion-pulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.06); }
+}
+.mu-welcome-champion img {
+  display:block;
+  width:100%;
+  height:auto;
+  filter:drop-shadow(0 0 .22rem #ffffff40);
+}
+</style><style>.mu-welcome-panel > .mu-welcome-games { width:min(100%,18rem); min-height:2.75rem; }</style></head><body><dialog class="mu-welcome" id="mu-welcome" aria-label="Bienvenida a Modo Urbano"><div class="mu-matrix-container" aria-hidden="true">
   <div class="mu-matrix-pattern">
     <div class="mu-matrix-column"></div>
     <div class="mu-matrix-column"></div>
@@ -1260,10 +1294,12 @@ body { background: var(--black); color: var(--white); }
     <div class="mu-matrix-column"></div>
     <div class="mu-matrix-column"></div>
   </div>
-</div><div class="mu-welcome-panel"><div class="mu-crew-intro"><div class="mu-crew-intro-mark mu-crew-intro-mark--alpha"><svg class="mu-crew-intro-shape" viewBox="43 38 635 605" role="img" aria-label="ALPHA" focusable="false"><defs><clipPath id="mu-emblem-alpha-crop"><polygon points="0,0 705,0 705,250 643,445 643,636 0,636"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-alpha-crop)"/></svg></div><div class="mu-crew-intro-mark mu-crew-intro-mark--elite"><svg class="mu-crew-intro-shape" viewBox="589 634 657 567" role="img" aria-label="ÉLITE" focusable="false"><defs><clipPath id="mu-emblem-elite-crop"><polygon points="692,636 1254,636 1254,1254 602,1254 602,1055 591,1032 611,964 652,873 692,795"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-elite-crop)"/></svg></div><div class="mu-crew-intro-mark mu-crew-intro-mark--rebel"><svg class="mu-crew-intro-shape" viewBox="6 634 640 567" role="img" aria-label="REBEL" focusable="false"><defs><clipPath id="mu-emblem-rebel-crop"><polygon points="0,636 692,636 692,795 652,873 611,964 591,1032 602,1055 602,1254 0,1254"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-rebel-crop)"/></svg></div><div class="mu-crew-intro-mark mu-crew-intro-mark--delta"><svg class="mu-crew-intro-shape" viewBox="633 34 613 605" role="img" aria-label="DELTA" focusable="false"><defs><clipPath id="mu-emblem-delta-crop"><polygon points="705,0 1254,0 1254,636 643,636 643,445 705,250"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-delta-crop)"/></svg></div></div><div class="mu-welcome-copy"><p><strong>Cuatro equipos. Una misma pasión. Un nuevo nivel.</strong></p><p>¿De qué Crew vas a formar parte en 2027?</p></div><button type="button" class="mu-entry-button mu-spark-button"><img class="mu-crew-intro-logo" src="./public/logos/modo-urbano-2026-2027.png" alt="" width="384" height="384"><span class="mu-spark-label">Ingresar</span></button></div></dialog><audio id="mu-site-music" src="./public/somos-modo-urbano-remix.mp3" loop preload="none"></audio><button type="button" class="mu-music-toggle" id="mu-music-toggle" hidden>Activar música</button><script>
+</div><div class="mu-welcome-panel"><div class="mu-crew-intro"><div class="mu-crew-intro-mark mu-crew-intro-mark--alpha"><svg class="mu-crew-intro-shape" viewBox="43 38 635 605" role="img" aria-label="ALPHA" focusable="false"><defs><clipPath id="mu-emblem-alpha-crop"><polygon points="0,0 705,0 705,250 643,445 643,636 0,636"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-alpha-crop)"/></svg></div><div class="mu-crew-intro-mark mu-crew-intro-mark--elite"><svg class="mu-crew-intro-shape" viewBox="589 634 657 567" role="img" aria-label="ÉLITE" focusable="false"><defs><clipPath id="mu-emblem-elite-crop"><polygon points="692,636 1254,636 1254,1254 602,1254 602,1055 591,1032 611,964 652,873 692,795"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-elite-crop)"/></svg></div><div class="mu-welcome-champion"><img src="./public/logos/modo-urbano-2026-2027.png" width="384" height="384" alt="Modo Urbano"></div><div class="mu-crew-intro-mark mu-crew-intro-mark--rebel"><svg class="mu-crew-intro-shape" viewBox="6 634 640 567" role="img" aria-label="REBEL" focusable="false"><defs><clipPath id="mu-emblem-rebel-crop"><polygon points="0,636 692,636 692,795 652,873 611,964 591,1032 602,1055 602,1254 0,1254"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-rebel-crop)"/></svg></div><div class="mu-crew-intro-mark mu-crew-intro-mark--delta"><svg class="mu-crew-intro-shape" viewBox="633 34 613 605" role="img" aria-label="DELTA" focusable="false"><defs><clipPath id="mu-emblem-delta-crop"><polygon points="705,0 1254,0 1254,636 643,636 643,445 705,250"/></clipPath></defs><image href="./public/logos/crew-emblemas-neon.png" width="1254" height="1254" clip-path="url(#mu-emblem-delta-crop)"/></svg></div></div><div class="mu-welcome-copy"><p><strong>UN MISMO ADN. OTRO NIVEL.</strong></p></div><form class="mu-entry-form"><label for="mu-entry-password">Contraseña</label><input id="mu-entry-password" type="password" inputmode="numeric" enterkeyhint="go" required autofocus aria-describedby="mu-entry-error"><p id="mu-entry-error" role="status" hidden></p></form><a class="mu-spark-button mu-welcome-games" href="./modo_urbano_game.html">Modo Urbano Games</a></div></dialog><audio id="mu-site-music" src="./public/somos-modo-urbano-remix.mp3" loop preload="none"></audio><button type="button" class="mu-music-toggle" id="mu-music-toggle" hidden>Activar música</button><script>
 (() => {
   const welcome = document.querySelector("#mu-welcome");
-  const enter = welcome.querySelector("button");
+  const entry = welcome.querySelector(".mu-entry-form");
+  const password = entry.querySelector("input");
+  const error = entry.querySelector("[role=status]");
   const columns = [...welcome.querySelectorAll(".mu-matrix-column")];
   for (let i = 0; i < columns.length; i += 4) {
     const column = columns[i + Math.floor(Math.random() * Math.min(4, columns.length - i))];
@@ -1284,10 +1320,33 @@ body { background: var(--black); color: var(--white); }
   function playMusic() { audio.play().catch(update); }
   audio.addEventListener("play", update);
   audio.addEventListener("pause", update);
-  enter.addEventListener("click", () => { playMusic(); reveal(); });
+  const entryKey = "mu-welcome-authorized-2027";
+  password.addEventListener("input", () => {
+    password.removeAttribute("aria-invalid");
+    error.hidden = true;
+    if (password.value.length >= 4) entry.requestSubmit();
+  });
+  entry.addEventListener("submit", event => {
+    event.preventDefault();
+    if (password.value !== "2027") {
+      error.textContent = "Contraseña incorrecta. Volvé a intentarlo.";
+      error.hidden = false;
+      password.setAttribute("aria-invalid", "true");
+      password.focus();
+      password.select();
+      return;
+    }
+    try { sessionStorage.setItem(entryKey, "1"); } catch {}
+    password.value = "";
+    playMusic();
+    reveal();
+    welcome.dispatchEvent(new Event("mu-entry-approved"));
+  });
   welcome.addEventListener("cancel", event => { event.preventDefault(); });
   toggle.addEventListener("click", () => { if (audio.paused) playMusic(); else audio.pause(); });
-  if (["#menu-categorias", "#audiciones"].includes(location.hash)) {
+  let authorized = false;
+  try { authorized = sessionStorage.getItem(entryKey) === "1"; } catch {}
+  if (authorized && ["#menu-categorias", "#audiciones"].includes(location.hash)) {
     toggle.hidden = false;
   } else {
     welcome.showModal();
@@ -1397,7 +1456,7 @@ body { background: var(--black); color: var(--white); }
     video.addEventListener("playing", sync);
     video.addEventListener("pause", sync);
     const welcome = document.querySelector("#mu-welcome");
-    welcome?.querySelector(".mu-entry-button")?.addEventListener("click", update);
+    welcome?.addEventListener("mu-entry-approved", update);
     reduce.addEventListener("change", update);
     update();
   }

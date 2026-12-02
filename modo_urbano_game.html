@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODO URBANO GAME - Trivia de Baile & Reggaetón</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js para efectos de sonido sintetizados -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Montserrat & Orbitron para estética urbana/neón -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --neon-cyan: #00f3ff;
+            --neon-yellow: #ffe600;
+            --neon-purple: #9d00ff;
+            --dark-bg: #0b0914;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(157, 0, 255, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(255, 0, 127, 0.25) 0%, transparent 40%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .font-urban {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Efectos Neón y Sombras */
+        .neon-border-pink {
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.5), inset 0 0 10px rgba(255, 0, 127, 0.2);
+            border: 2px solid #ff007f;
+        }
+
+        .neon-border-cyan {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5), inset 0 0 10px rgba(0, 243, 255, 0.2);
+            border: 2px solid #00f3ff;
+        }
+
+        .neon-text-pink {
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.8), 0 0 20px rgba(255, 0, 127, 0.5);
+        }
+
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.8), 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        /* Botón estilo Arcade / Urbano */
+        .btn-urban {
+            background: linear-gradient(135deg, #ff007f 0%, #9d00ff 100%);
+            box-shadow: 0 6px 0 #590094, 0 10px 20px rgba(255, 0, 127, 0.4);
+            transition: all 0.15s ease;
+        }
+
+        .btn-urban:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #590094, 0 14px 25px rgba(255, 0, 127, 0.6);
+        }
+
+        .btn-urban:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #590094;
+        }
+
+        /* Opciones de respuesta */
+        .option-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(0, 243, 255, 0.15);
+            border-color: #00f3ff;
+            transform: scale(1.02);
+        }
+
+        .option-correct {
+            background: rgba(16, 185, 129, 0.25) !important;
+            border-color: #10b981 !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+            animation: pulseSuccess 0.5s ease;
+        }
+
+        .option-wrong {
+            background: rgba(239, 68, 68, 0.25) !important;
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+            animation: shake 0.4s ease;
+        }
+
+        /* Ruleta estilo Preguntados */
+        .wheel-container {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            margin: 0 auto;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 6px solid #ffffff;
+            box-shadow: 0 0 30px rgba(157, 0, 255, 0.8);
+            background: conic-gradient(
+                #ff007f 0deg 90deg,      /* Artistas */
+                #00f3ff 90deg 180deg,    /* Musicalidad & BPM */
+                #ffe600 180deg 270deg,   /* Pasos & Técnica */
+                #9d00ff 270deg 360deg    /* Canciones */
+            );
+            transition: transform 2.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            position: relative;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 28px solid #ffffff;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+            z-index: 20;
+        }
+
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            background: #0b0914;
+            border: 4px solid #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.75rem;
+            text-align: center;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        /* Iconos dentro de la ruleta */
+        .wheel-icon {
+            position: absolute;
+            font-size: 1.5rem;
+            color: #0b0914;
+            font-weight: bold;
+        }
+
+        @keyframes pulseSuccess {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between p-4 sm:p-6">
+
+    <!-- HEADER / BARRA SUPERIOR -->
+    <header class="w-full max-w-2xl flex items-center justify-between bg-white/5 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 mb-4">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-600 to-purple-600 flex items-center justify-center shadow-lg">
+                <img src="./public/logos/modo-urbano-2026-2027.png" alt="" width="34" height="34" class="h-[34px] w-[34px] object-contain">
+            </div>
+            <div>
+                <h1 class="font-urban text-sm sm:text-base font-black tracking-wider text-white">MODO URBANO</h1>
+                <p class="text-[11px] text-cyan-400 font-semibold tracking-widest uppercase">Modo Urbano Trivia</p><p id="player-display" class="hidden break-all text-xs font-semibold text-white mt-1"></p>
+            </div>
+        </div>
+
+        <!-- Marcador de Puntos y Vidas -->
+        <div id="hud-stats" class="hidden flex items-center gap-4">
+            <!-- Vidas (3 oportunidades) -->
+            <div class="flex items-center gap-1 bg-black/40 px-3 py-1.5 rounded-xl border border-white/10" title="Vidas restantes">
+                <i id="life-1" class="fa-solid fa-heart text-pink-500 text-sm transition-all"></i>
+                <i id="life-2" class="fa-solid fa-heart text-pink-500 text-sm transition-all"></i>
+                <i id="life-3" class="fa-solid fa-heart text-pink-500 text-sm transition-all"></i>
+            </div>
+
+            <!-- Puntaje (+5 pts por acierto) -->
+            <div class="bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-400/50 px-3.5 py-1.5 rounded-xl flex items-center gap-2">
+                <i class="fa-solid fa-star text-yellow-400 text-sm"></i>
+                <span id="score-display" class="font-urban font-black text-base sm:text-lg text-white">0</span>
+                <span class="text-[10px] text-cyan-300 font-bold uppercase">PTS</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DEL JUEGO -->
+    <main class="w-full max-w-2xl flex-1 flex flex-col items-center justify-center my-auto">
+
+        <!-- 1. PANTALLA DE INICIO -->
+        <section id="screen-start" class="w-full text-center bg-white/5 backdrop-blur-lg p-6 sm:p-10 rounded-3xl neon-border-pink">
+            <div class="inline-block px-4 py-1 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-300 text-xs font-bold uppercase tracking-widest mb-4">
+                <i class="fa-solid fa-gift mr-1"></i> La que mayor puntaje obtenga tiene premio sorpresa
+            </div>
+
+            <h2 class="font-urban text-4xl sm:text-5xl font-black tracking-tight mb-2 neon-text-pink animate-float">
+                MODO URBANO<br><span class="text-cyan-400 neon-text-cyan">GAME</span>
+            </h2>
+
+            <p class="text-gray-300 text-sm sm:text-base max-w-md mx-auto mt-4 mb-6 leading-relaxed">
+                <strong>¿Cuánto sabés de reggaetón y urbano?</strong> ¡Girá la ruleta, sumá <span class="text-yellow-400 font-bold">+5 puntos</span> por cada respuesta correcta y convertite en leyenda del estudio!
+            </p>
+
+            <!-- Leyenda de Categorías -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-8 text-xs font-bold">
+                <div class="bg-pink-500/20 border border-pink-500/40 p-2.5 rounded-xl flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-crown text-pink-400 text-base"></i>
+                    <span>Artistas</span>
+                </div>
+                <div class="bg-cyan-500/20 border border-cyan-500/40 p-2.5 rounded-xl flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-people-group text-cyan-400 text-base"></i>
+                    <span>Modo Urbano</span>
+                </div>
+                <div class="bg-yellow-500/20 border border-yellow-500/40 p-2.5 rounded-xl flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-shoe-prints text-yellow-400 text-base"></i>
+                    <span>Pasos</span>
+                </div>
+                <div class="bg-purple-500/20 border border-purple-500/40 p-2.5 rounded-xl flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-compact-disc text-purple-400 text-base"></i>
+                    <span>Canciones</span>
+                </div>
+            </div>
+
+            <form id="player-form" class="flex flex-col items-center gap-3" onsubmit="event.preventDefault(); startGame()"><label for="player-name" class="font-bold text-white">Nombre (apellido opcional)</label><input id="player-name" name="playerName" autocomplete="name" maxlength="60" required class="w-full max-w-xs rounded-xl border border-white/30 bg-black/40 px-4 py-3 text-white" placeholder="Ingresá tu nombre"><button type="submit" class="btn-urban w-full sm:w-auto px-10 py-4 rounded-2xl font-urban font-black text-lg tracking-wider uppercase text-white cursor-pointer">
+                <i class="fa-solid fa-play mr-2"></i> EMPEZAR A JUGAR
+            </button></form>
+        </section>
+
+        <!-- 2. PANTALLA DE RULETA (ESTILO PREGUNTADOS) -->
+        <section id="screen-wheel" class="hidden w-full text-center bg-white/5 backdrop-blur-lg p-6 sm:p-8 rounded-3xl border border-white/10">
+            <div class="mb-2">
+                <span id="question-counter" class="text-xs font-bold uppercase tracking-widest text-cyan-400 bg-cyan-950/60 px-3 py-1 rounded-full border border-cyan-500/30">
+                    Pregunta 1
+                </span>
+            </div>
+            <h3 class="font-urban text-xl sm:text-2xl font-black text-white mb-6">¡GIRÁ LA RULETA URBANA!</h3>
+
+            <!-- Ruleta Visual -->
+            <div class="wheel-container mb-8">
+                <div class="wheel-pointer"></div>
+                <div id="wheel-spinner" class="wheel">
+                    <!-- Cuadrante 1: Artistas (0-90 deg) -->
+                    <i class="fa-solid fa-crown wheel-icon" style="top: 22%; right: 22%;"></i>
+                    <!-- Cuadrante 2: Modo Urbano (90-180 deg) -->
+                    <i class="fa-solid fa-people-group wheel-icon" style="bottom: 22%; right: 22%;"></i>
+                    <!-- Cuadrante 3: Pasos (180-270 deg) -->
+                    <i class="fa-solid fa-shoe-prints wheel-icon" style="bottom: 22%; left: 22%;"></i>
+                    <!-- Cuadrante 4: Canciones (270-360 deg) -->
+                    <i class="fa-solid fa-compact-disc wheel-icon" style="top: 22%; left: 22%;"></i>
+                </div>
+                <div class="wheel-center font-urban text-white">
+                    <img src="./public/logos/modo-urbano-2026-2027.png" alt="Modo Urbano" width="46" height="46" class="object-contain">
+                </div>
+            </div>
+
+            <p id="wheel-status" class="text-sm text-gray-300 mb-5 h-5 font-semibold">Tocá el botón para sortear tu categoría</p>
+
+            <button id="btn-spin" onclick="spinWheel()" class="btn-urban px-8 py-4 rounded-2xl font-urban font-black text-base sm:text-lg tracking-wider uppercase text-white cursor-pointer">
+                <i class="fa-solid fa-rotate mr-2"></i> GIRAR RULETA
+            </button>
+        </section>
+
+        <!-- 3. PANTALLA DE PREGUNTA -->
+        <section id="screen-question" class="hidden w-full bg-white/5 backdrop-blur-lg p-5 sm:p-8 rounded-3xl neon-border-cyan">
+            <!-- Cabecera de Categoría y Puntos -->
+            <div class="flex items-center justify-between mb-4">
+                <span id="category-badge" class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pink-500 text-white shadow">
+                    CATEGORÍA
+                </span>
+                <span class="text-xs font-bold text-yellow-400 bg-yellow-400/10 border border-yellow-400/30 px-3 py-1 rounded-full">
+                    +5 PUNTOS
+                </span>
+            </div>
+
+            <!-- Barra de tiempo visual -->
+            <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mb-6">
+                <div id="timer-bar" class="h-full bg-gradient-to-r from-cyan-400 to-pink-500 transition-all duration-100 ease-linear" style="width: 100%;"></div>
+            </div>
+
+            <!-- Texto de la Pregunta -->
+            <h3 id="question-text" class="text-lg sm:text-2xl font-extrabold text-white mb-6 leading-snug">
+                ¿Pregunta aquí?
+            </h3>
+
+            <!-- Contenedor de 4 Opciones -->
+            <div id="options-container" class="flex flex-col gap-3">
+                <!-- Se generan dinámicamente con JS -->
+            </div>
+
+            <!-- Feedback inmediato y botón continuar -->
+            <div id="feedback-box" class="hidden mt-6 p-4 rounded-2xl bg-black/50 border border-white/15 text-center">
+                <p id="feedback-title" class="font-urban font-black text-lg mb-1"></p>
+                <p id="feedback-explanation" class="text-xs sm:text-sm text-gray-300 mb-4"></p>
+                <button onclick="nextTurn()" class="btn-urban px-6 py-3 rounded-xl font-urban font-bold text-sm uppercase tracking-wider text-white cursor-pointer">
+                    SIGUIENTE <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. PANTALLA DE RESULTADO / GAME OVER ALENTADOR -->
+        <section id="screen-end" class="hidden w-full text-center bg-white/5 backdrop-blur-lg p-6 sm:p-10 rounded-3xl neon-border-pink">
+            <div id="end-icon-container" class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center mb-4 shadow-xl">
+                <i id="end-icon" class="fa-solid fa-fire-flame-curved text-3xl text-white"></i>
+            </div>
+
+            <h2 id="end-title" class="font-urban text-2xl sm:text-4xl font-black text-white mb-2 uppercase">
+                ¡BUEN INTENTO, BAILARÍN!
+            </h2>
+
+            <!-- Puntaje Final -->
+            <div class="my-5 inline-block bg-black/50 border border-cyan-400/40 px-8 py-4 rounded-2xl">
+                <p class="text-xs text-cyan-300 uppercase tracking-widest font-bold mb-1">Puntaje Final Obtenido</p>
+                <p class="font-urban text-4xl sm:text-5xl font-black text-yellow-400">
+                    <span class="sr-only">Puntaje obtenido: </span><span id="final-score">0</span> <span class="text-lg text-white">PTS</span>
+                </p>
+                <p id="correct-count-text" class="text-xs text-gray-400 mt-1">0 respuestas correctas</p>
+            </div>
+
+            <p id="final-player" class="mb-5 break-words text-lg font-bold text-white"></p>
+            <!-- Mensaje Alentador Personalizado -->
+            <div class="bg-gradient-to-r from-purple-900/40 to-pink-900/40 border border-pink-500/30 p-4 sm:p-5 rounded-2xl mb-7 max-w-lg mx-auto">
+                <p id="encouraging-message" class="text-sm sm:text-base text-gray-100 font-medium leading-relaxed italic">
+                    "En el baile como en la vida, cada error es solo un paso más de ensayo. ¡Volvé a la pista, ajustá el oído al dembow y superá tu propio récord!"
+                </p>
+            </div>
+
+            <p class="mb-2 text-base font-bold text-white">Gracias por aprender jugando</p><p class="mb-4 text-sm font-semibold text-cyan-300">Compartí tu resultado</p><div class="flex flex-wrap justify-center gap-4"><button type="button" onclick="downloadResult()" class="btn-urban w-full sm:w-auto px-6 py-4 rounded-2xl font-urban font-black text-white cursor-pointer"><i class="fa-solid fa-download mr-2" aria-hidden="true"></i> DESCARGAR IMAGEN</button><button onclick="startGame()" class="btn-urban w-full sm:w-auto px-10 py-4 rounded-2xl font-urban font-black text-base sm:text-lg tracking-wider uppercase text-white cursor-pointer">
+                <i class="fa-solid fa-rotate-right mr-2"></i> VOLVER A INTENTARLO
+            </button></div>
+        </section>
+
+    </main>
+
+
+    <script>
+        // ==========================================
+        // BANCO DE PREGUNTAS DE REGGAETÓN Y BAILE
+        // ==========================================
+        const QUESTIONS_DB = [
+{"category":"Canciones","color":"bg-purple-600","question":"¿Qué tema grabó La Joaqui con El Noba y Alan Gomez?","options":["Butakera","Mamichula","Miénteme","La Original"],"correct":0,"explanation":"La Joaqui, El Noba y Alan Gomez colaboraron en «Butakera»."},
+{"category":"Canciones","color":"bg-purple-600","question":"¿Quiénes acompañan a La Joaqui en «Terapia de choque»?","options":["Trueno y Bizarrap","Doble P y Gusty DJ","Duki y Khea","FMK y Rusherking"],"correct":1,"explanation":"La Joaqui grabó el tema con Doble P y Gusty DJ."},
+{"category":"Canciones","color":"bg-purple-600","question":"¿Qué cantante se escucha junto a Trueno en «Mamichula»?","options":["TINI","La Joaqui","Nicki Nicole","Emilia"],"correct":2,"explanation":"«Mamichula» reúne a Trueno, Nicki Nicole y Bizarrap."},
+{"category":"Canciones","color":"bg-purple-600","question":"¿Qué canción reúne a Emilia, Duki, LIT killah y María Becerra, entre otros?","options":["La Original","Butakera","Mamichula","Los del Espacio"],"correct":3,"explanation":"Los cuatro forman parte de «Los del Espacio»."},
+{"category":"Canciones","color":"bg-purple-600","question":"¿Con quién canta Emilia en «La Original»?","options":["TINI","Nicki Nicole","La Joaqui","Cazzu"],"correct":0,"explanation":"«La Original» es un tema de Emilia y TINI."},
+{"category":"Canciones","color":"bg-purple-600","question":"¿Qué productor figura en «Mamichula» con Trueno y Nicki Nicole?","options":["Alan Gomez","Bizarrap","Gusty DJ","Zecca"],"correct":1,"explanation":"Bizarrap figura en los créditos de «Mamichula»."},
+{"category":"Canciones","color":"bg-purple-600","question":"¿En qué canción colaboraron La Joaqui y Gusty DJ como dúo?","options":["Miénteme","Los del Espacio","TL","TQG"],"correct":2,"explanation":"«TL» es una colaboración de La Joaqui y Gusty DJ."},
+{"category":"Artistas","color":"bg-pink-500","question":"¿Con qué artista confirmó públicamente su relación La Joaqui en 2026?","options":["Trueno","Duki","FMK","Tiago PZK"],"correct":3,"explanation":"La Joaqui habló públicamente de su relación con Tiago PZK en 2026."},
+{"category":"Artistas","color":"bg-pink-500","question":"¿Quién de estas artistas figura en «Los del Espacio»?","options":["María Becerra","TINI","La Joaqui","Nicki Nicole"],"correct":0,"explanation":"María Becerra comparte el tema con Emilia, Duki, LIT killah y otros artistas."},
+{"category":"Artistas","color":"bg-pink-500","question":"¿Quién colaboró con TINI en «Miénteme» y también canta en «Los del Espacio»?","options":["La Joaqui","María Becerra","Nicki Nicole","Shakira"],"correct":1,"explanation":"María Becerra participa en los dos temas."},
+{"category":"Modo Urbano","color":"bg-cyan-500 text-black","question":"¿En qué ciudad queda el estudio Modo Urbano?","options":["Bolívar","Pehuajó","Daireaux","Trenque Lauquen"],"correct":2,"explanation":"Modo Urbano está en Daireaux, Buenos Aires."},
+{"category":"Artistas","color":"bg-pink-500","question":"¿Con quién canta TINI en «Miénteme»?","options":["Nicki Nicole","María Becerra","Nathy Peluso","Emilia"],"correct":1,"explanation":"TINI y María Becerra compartieron «Miénteme»."},
+{"category":"Artistas","color":"bg-pink-500","question":"¿Quién canta junto a Duki en «She Don't Give a FO»?","options":["Khea","Bizarrap","Quevedo","Daddy Yankee"],"correct":0,"explanation":"La colaboración es de Duki con Khea."},
+{"category":"Artistas","color":"bg-pink-500","question":"¿Qué productora o productor firma las BZRP Music Sessions?","options":["Duki","Khea","Bizarrap","Quevedo"],"correct":2,"explanation":"BZRP es el nombre que usa Bizarrap en sus sesiones."},
+{"category":"Artistas","color":"bg-pink-500","question":"¿Qué artista canta «Gasolina»?","options":["Bad Bunny","Wisin","Don Omar","Daddy Yankee"],"correct":3,"explanation":"Daddy Yankee publicó «Gasolina» en 2004."},
+{"category":"Artistas","color":"bg-pink-500","question":"¿Con quién hizo Bizarrap la Music Session #53?","options":["Shakira","TINI","María Becerra","Karol G"],"correct":0,"explanation":"La sesión #53 de Bizarrap es con Shakira."},
+{"category":"Modo Urbano","color":"bg-cyan-500 text-black","question":"¿Cuál es el nombre completo de la profe de Modo Urbano?","options":["Julieta Galván","Giuliana Galván","Giuliana Gómez","Julia Galván"],"correct":1,"explanation":"La profe se llama Giuliana Galván."},
+{"category":"Modo Urbano","color":"bg-cyan-500 text-black","question":"¿Cuál es la dirección de Modo Urbano?","options":["San Lorenzo 580","San Martín 850","San Lorenzo 850","San Lorenzo 805"],"correct":2,"explanation":"El estudio está en San Lorenzo 850, Daireaux."},
+{"category":"Modo Urbano","color":"bg-cyan-500 text-black","question":"¿Cuáles son las cuatro crews de Modo Urbano?","options":["Alpha, Delta, Élite y Rebel","Alpha, Delta, Élite y Fénix","Alpha, Omega, Élite y Rebel","Beta, Delta, Élite y Rebel"],"correct":0,"explanation":"Las cuatro crews son Alpha, Delta, Élite y Rebel."},
+{"category":"Modo Urbano","color":"bg-cyan-500 text-black","question":"¿Qué crews son de la categoría Infantil?","options":["Élite y Delta","Alpha y Élite","Rebel y Delta","Alpha y Rebel"],"correct":3,"explanation":"Alpha y Rebel son las crews infantiles."},
+{"category":"Modo Urbano","color":"bg-cyan-500 text-black","question":"¿Qué crews son de la categoría Juvenil?","options":["Alpha y Rebel","Delta y Élite","Delta y Rebel","Alpha y Élite"],"correct":1,"explanation":"Delta y Élite son las crews juveniles."},
+{"category":"Canciones","color":"bg-purple-600","question":"¿Con quién canta Karol G en «TQG»?","options":["Emilia","Shakira","TINI","María Becerra"],"correct":1,"explanation":"«TQG» es una colaboración de Karol G y Shakira."},
+{"category":"Canciones","color":"bg-purple-600","question":"¿Quién canta «Tití Me Preguntó»?","options":["Rauw Alejandro","Duki","Bad Bunny","Feid"],"correct":2,"explanation":"Bad Bunny canta «Tití Me Preguntó»."},
+{"category":"Canciones","color":"bg-purple-600","question":"¿Con quién canta Becky G en «Mayores»?","options":["Bad Bunny","Ozuna","Maluma","J Balvin"],"correct":0,"explanation":"Bad Bunny acompaña a Becky G en «Mayores»."},
+{"category":"Canciones","color":"bg-purple-600","question":"¿Qué canción comparten J Balvin y Willy William?","options":["TQG","Miénteme","Mayores","Mi Gente"],"correct":3,"explanation":"J Balvin y Willy William lanzaron «Mi Gente»."},
+{"category":"Canciones","color":"bg-purple-600","question":"¿Con quién canta Shakira en «Chantaje»?","options":["Nicky Jam","Rauw Alejandro","Maluma","Feid"],"correct":2,"explanation":"Maluma canta con Shakira en «Chantaje»."},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"¿Qué indica el tempo de una canción?","options":["Qué tan rápido va el pulso","Quién canta","Qué tan fuerte suena","Cuánto dura el video"],"correct":0,"explanation":"El tempo indica la velocidad del pulso.","level":0},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"¿Qué significa BPM?","options":["Bajos por mezcla","Pulsos por minuto","Bailes por pista","Pausas por minuto"],"correct":1,"explanation":"BPM significa pulsos por minuto.","level":0},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"Si la canción se vuelve más lenta, ¿qué pasa con el pulso?","options":["Suena más fuerte","Desaparece","Va más lento","Va más rápido"],"correct":2,"explanation":"Al bajar el tempo, los pulsos quedan más separados.","level":0},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"¿Qué podés hacer para encontrar el pulso antes de bailar?","options":["Mirar el título","Subir el volumen","Cambiar de canción","Marcar con palmas un ritmo parejo"],"correct":3,"explanation":"Las palmas te ayudan a sentir el pulso.","level":0},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"Si un reggaetón está a 90 BPM, ¿qué indica el 90?","options":["90 pulsos por minuto","90 minutos de canción","90 pasos distintos","90 segundos de estribillo"],"correct":0,"explanation":"El número indica cuántos pulsos hay en un minuto.","level":1},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"¿Cuál de estos tempos es más rápido?","options":["85 BPM","100 BPM","90 BPM","80 BPM"],"correct":1,"explanation":"100 BPM tiene más pulsos por minuto.","level":1},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"Si el pulso sigue igual pero sube el volumen, ¿cambia el tempo?","options":["Sí, siempre sube","Sí, siempre baja","No, sigue igual","Solo si entra la voz"],"correct":2,"explanation":"El volumen indica qué tan fuerte suena la música. El tempo indica qué tan rápido va.","level":1},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"En una cuenta de baile de ocho tiempos, ¿con qué número volvés a empezar?","options":["8","2","4","1"],"correct":3,"explanation":"Después del ocho volvés a contar desde el uno.","level":1},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"Si el mismo paso va bien con un reggaetón lento, ¿qué ajustás para bailarlo con uno más rápido?","options":["La velocidad del paso","El volumen de tu voz","La ropa","El lugar del ensayo"],"correct":0,"explanation":"Adaptá la velocidad del paso al pulso nuevo.","level":2},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"Si seguís marcando el pulso cuando la voz hace una pausa, ¿qué te guía?","options":["Las palabras","La base de la canción","El título del tema","La duración del video"],"correct":1,"explanation":"La base puede mantener el pulso aunque la voz haga una pausa.","level":2},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"¿Qué podés hacer si te perdés en una coreografía de reggaetón?","options":["Acelerar todos los pasos","Parar el ensayo sin avisar","Volver a escuchar el pulso y retomar en el próximo uno","Moverte al azar"],"correct":2,"explanation":"Escuchar el pulso y encontrar el próximo uno te ayuda a retomar.","level":2},
+{"category":"Pasos","color":"bg-yellow-500 text-black","question":"¿Cómo puede una crew lograr que un movimiento salga a la vez?","options":["Cada una cuenta a su velocidad","Todas se mueven cuando quieren","Solo una escucha la música","Todas siguen la misma cuenta y el mismo pulso"],"correct":3,"explanation":"Compartir la cuenta y el pulso ayuda a sincronizar el movimiento.","level":2}
+];
+
+        // Mensajes alentadores cuando el jugador pierde o termina su partida
+        const ENCOURAGING_MESSAGES = [
+            "¡No pasa nada! En MODO URBANO sabemos que los mejores bailarines son los que nunca dejan de ensayar. ¡Volvé a girar la ruleta y rompé la pista!",
+            "¡Eso estuvo muy cerca! Cada tropiezo en la coreo sirve para agarrar más flow. ¡Ajustate las zapatillas y volvé a intentarlo!",
+            "¡Tenés toda la actitud urbana! Solo falta afinar un poquito más el oído al BPM. ¡Animate a una revancha ahora mismo!",
+            "¡El escenario es de los que insisten! Ya tenés el ritmo en la sangre, ahora vamos por el puntaje perfecto en MODO URBANO GAME."
+        ];
+
+        // ==========================================
+        // ESTADO DEL JUEGO
+        // ==========================================
+        let score = 0;
+        let lives = 3;
+        let correctAnswers = 0;
+        let questionNumber = 0;
+
+
+        const SONG_CATALOG = [
+            ["TINI",["Miénteme","La Triple T","Cupido","Consejo de Amor","Fresa","Carne y Hueso"]],
+            ["María Becerra",["Automático","Corazón Vacío","Ojalá","Acaramelao","Animal","High"]],
+            ["Duki",["Givenchy","Goteo","TOP 5","Antes de Perderte","Malbec","She Don't Give a FO"]],
+            ["La Joaqui",["Butakera","Dos Besitos","San Turrona","Turro","Terapia de choque","TL"]],
+            ["Emilia",["La Original","No se ve","Cuatro veinte","GTA","Exclusive","Jagger"]],
+            ["Bad Bunny",["Tití Me Preguntó","Ojitos Lindos","Yo Perreo Sola","Safaera","DÁKITI","Efecto"]],
+            ["Karol G",["TQG","Provenza","Bichota","Mi Ex Tenía Razón","Mientras Me Curo del Cora","Amargura"]]
+        ];
+
+        // Additional performers credited on tracks that feature another artist in the catalog.
+        const SHARED_CREDITS = {
+            'Miénteme': ['María Becerra'],
+            'La Original': ['TINI']
+        };
+
+        function buildSongQuestions() {
+            const questions = [];
+            const color = 'bg-purple-600';
+            const category = 'Canciones';
+            const artists = SONG_CATALOG.map(([artist]) => artist);
+            const otherArtists = (title, artist) =>
+                artists.filter(option => option !== artist && !SHARED_CREDITS[title]?.includes(option));
+
+            SONG_CATALOG.forEach(([artist, titles], artistIndex) => {
+                titles.forEach((title, titleIndex) => {
+                    const others = otherArtists(title, artist);
+                    const start = (artistIndex + titleIndex) % others.length;
+                    const decoys = [...others.slice(start), ...others.slice(0, start)].slice(0, 3);
+                    questions.push({
+                        category, color,
+                        question: `¿Qué artista participa en «${title}»?`,
+                        options: [artist, ...decoys],
+                        correct: 0,
+                        explanation: `${artist} participa en «${title}».`
+                    });
+                });
+            });
+
+            SONG_CATALOG.forEach(([firstArtist, firstTitles], firstIndex) => {
+                for (const [secondArtist, secondTitles] of SONG_CATALOG.slice(firstIndex + 1)) {
+                    for (let index = 0; index < 20; index++) {
+                        const firstTitle = firstTitles[index % firstTitles.length];
+                        const secondTitle = secondTitles[(index + Math.floor(index / firstTitles.length)) % secondTitles.length];
+                        const wrongFirsts = otherArtists(firstTitle, firstArtist);
+                        const wrongFirst = wrongFirsts[index % wrongFirsts.length];
+                        const wrongSeconds = otherArtists(secondTitle, secondArtist);
+                        const wrongSecond = wrongSeconds[(index + firstIndex) % wrongSeconds.length];
+                        questions.push({
+                            category, color, advanced: true,
+                            question: `¿Qué artistas participan en «${firstTitle}» y «${secondTitle}», respectivamente?`,
+                            options: [
+                                `${firstArtist} y ${secondArtist}`,
+                                `${wrongFirst} y ${secondArtist}`,
+                                `${firstArtist} y ${wrongSecond}`,
+                                `${wrongFirst} y ${wrongSecond}`
+                            ],
+                            correct: 0,
+                            explanation: `«${firstTitle}» incluye a ${firstArtist} y «${secondTitle}» a ${secondArtist}.`
+                        });
+                    }
+                }
+            });
+            return questions;
+        }
+
+        QUESTIONS_DB.push(...buildSongQuestions());
+
+        const BONUS_QUESTION = {
+            category: 'Modo Urbano', color: 'bg-cyan-500 text-black',
+            question: '¿Cuál es el mejor estudio de baile?',
+            options: Array(4).fill('Modo Urbano'),
+            points: 20,
+            explanation: '¡Elegiste Modo Urbano!'
+        };
+        const PRIZE_MESSAGES = [
+            '¡Estás cada vez más cerca del premio!',
+            '¿Y si te ganás un montón de caramelos?',
+            '¿Te imaginás ganar un mes gratis?',
+            '¡Seguí así! El premio sorpresa está cada vez más cerca.'
+        ];
+
+        function shuffle(items) {
+            const copy = [...items];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function nextQuestion(round, decks) {
+            if (round === 5) return BONUS_QUESTION;
+            const studio = round === 2 || round % 6 === 2;
+            const level = round <= 8 ? 0 : round <= 20 ? 1 : 2;
+            let question;
+            if (studio) {
+                if (!decks.studio.length) decks.studio = shuffle(QUESTIONS_DB.filter(q => q.category === 'Modo Urbano'));
+                question = decks.studio.pop();
+            } else {
+                const deck = round >= 9 && round % 2 === 0 ? 'advanced' : 'music';
+                if (!decks[deck].length) {
+                    decks[deck] = shuffle(QUESTIONS_DB.filter(q =>
+                        (q.category === 'Artistas' || q.category === 'Canciones') &&
+                        Boolean(q.advanced) === (deck === 'advanced')));
+                }
+                if (round % 3 === 0) {
+                    if (!decks.practice[level].length) {
+                        decks.practice[level] = shuffle(QUESTIONS_DB.filter(q => q.category === 'Pasos' && q.level === level));
+                    }
+                    question = decks.practice[level].pop();
+                } else {
+                    question = decks[deck].pop();
+                }
+            }
+            const order = shuffle(question.options.map((_, index) => index));
+            return { ...question, options: order.map(index => question.options[index]), correct: order.indexOf(question.correct) };
+        }
+
+        let questionDecks;
+        let currentQuestion = null;
+        let currentRotation = 0;
+        let isSpinning = false;
+        let timerInterval = null;
+        let timeLeft = 100;
+
+        // ==========================================
+        // SINTETIZADOR DE SONIDO (TONE.JS)
+        // ==========================================
+        let synth = null;
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                Tone.start();
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (!synth) return;
+                const now = Tone.now();
+                if (type === 'spin') {
+                    synth.triggerAttackRelease("C4", "16n", now);
+                    synth.triggerAttackRelease("E4", "16n", now + 0.08);
+                    synth.triggerAttackRelease("G4", "16n", now + 0.16);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
+                    synth.triggerAttackRelease(["G5", "C6"], "4n", now + 0.15);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["G3", "C#3"], "4n", now);
+                } else if (type === 'gameover') {
+                    synth.triggerAttackRelease("E4", "8n", now);
+                    synth.triggerAttackRelease("D4", "8n", now + 0.15);
+                    synth.triggerAttackRelease("C4", "4n", now + 0.3);
+                }
+            } catch (e) {
+                // Silenciar errores si el navegador bloquea audio sin interacción previa
+            }
+        }
+
+        // ==========================================
+        // CONTROL DE PANTALLAS Y LÓGICA
+        // ==========================================
+        function showScreen(screenId) {
+            ['screen-start', 'screen-wheel', 'screen-question', 'screen-end'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        function updateHUD() {
+            document.getElementById('score-display').textContent = score;
+            for (let i = 1; i <= 3; i++) {
+                const heart = document.getElementById(`life-${i}`);
+                if (i <= lives) {
+                    heart.classList.remove('text-gray-600', 'scale-75');
+                    heart.classList.add('text-pink-500');
+                } else {
+                    heart.classList.remove('text-pink-500');
+                    heart.classList.add('text-gray-600', 'scale-75');
+                }
+            }
+        }
+
+        const playerName = document.getElementById('player-name');
+        playerName.addEventListener('input', () => playerName.setCustomValidity(''));
+
+        function startGame() {
+            const name = playerName.value.trim().replace(/\s+/g, ' ');
+            if (!name) {
+                playerName.setCustomValidity('Ingresá tu nombre.');
+                playerName.reportValidity();
+                return;
+            }
+            const display = document.getElementById('player-display');
+            display.textContent = name;
+            display.classList.remove('hidden');
+            initAudio();
+            score = 0;
+            lives = 3;
+            correctAnswers = 0;
+            questionNumber = 0;
+            questionDecks = { studio: [], music: [], advanced: [], practice: [[], [], []] };
+            
+            document.getElementById('hud-stats').classList.remove('hidden');
+            updateHUD();
+            prepareWheelTurn();
+        }
+
+        function prepareWheelTurn() {
+            questionNumber++;
+            document.getElementById('question-counter').textContent = `Ronda ${questionNumber}`;
+            document.getElementById('wheel-status').textContent = "Tocá el botón para sortear tu categoría";
+            document.getElementById('btn-spin').disabled = false;
+            document.getElementById('btn-spin').classList.remove('opacity-50', 'cursor-not-allowed');
+            showScreen('screen-wheel');
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            playSound('spin');
+
+            const btnSpin = document.getElementById('btn-spin');
+            btnSpin.disabled = true;
+            btnSpin.classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('wheel-status').textContent = "Girando la pista...";
+
+            currentQuestion = nextQuestion(questionNumber, questionDecks);
+
+            // Calcular ángulo de giro según la categoría elegida para que coincida visualmente
+            // 0-90: Artistas, 90-180: Modo Urbano, 180-270: Pasos, 270-360: Canciones
+            let targetSectorAngle = 45;
+            if (currentQuestion.category === "Artistas") targetSectorAngle = 315; // cae arriba en Artistas
+            if (currentQuestion.category === "Modo Urbano") targetSectorAngle = 225;
+            if (currentQuestion.category === "Pasos") targetSectorAngle = 135;
+            if (currentQuestion.category === "Canciones") targetSectorAngle = 45;
+
+            const extraSpins = 360 * 5; // 5 vueltas completas
+            currentRotation = currentRotation - (currentRotation % 360) + extraSpins + targetSectorAngle;
+
+            const wheelEl = document.getElementById('wheel-spinner');
+            wheelEl.style.transform = `rotate(${currentRotation}deg)`;
+
+            setTimeout(() => {
+                document.getElementById('wheel-status').textContent = `¡Categoría: ${currentQuestion.category.toUpperCase()}!`;
+                setTimeout(() => {
+                    isSpinning = false;
+                    loadQuestion();
+                }, 700);
+            }, 2200);
+        }
+
+        function loadQuestion() {
+            showScreen('screen-question');
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            // Configurar insignia de categoría
+            const badge = document.getElementById('category-badge');
+            badge.textContent = currentQuestion.category;
+            badge.className = `px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow ${currentQuestion.color}`;
+
+            // Texto de pregunta
+            document.getElementById('question-text').textContent = currentQuestion.question;
+
+            // Generar botones de opciones
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            currentQuestion.options.forEach((optText, index) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 rounded-2xl flex items-center gap-3.5 cursor-pointer font-semibold text-sm sm:text-base text-white";
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center font-urban font-bold text-cyan-400 shrink-0">
+                        ${letters[index]}
+                    </span>
+                    <span>${optText}</span>
+                `;
+                btn.onclick = () => selectAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            if (currentQuestion.points === 20) {
+                clearInterval(timerInterval);
+                document.getElementById("timer-bar").style.width = "100%";
+            } else {
+                startQuestionTimer();
+            }
+        }
+
+        function startQuestionTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 100;
+            const timerBar = document.getElementById('timer-bar');
+            timerBar.style.width = '100%';
+
+            // 18 segundos por pregunta
+            timerInterval = setInterval(() => {
+                timeLeft -= 0.55;
+                timerBar.style.width = `${Math.max(0, timeLeft)}%`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 100);
+        }
+
+        function handleTimeOut() {
+            const buttons = document.querySelectorAll('#options-container button');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === currentQuestion.correct) {
+                    btn.classList.add('option-correct');
+                }
+            });
+
+            lives--;
+            updateHUD();
+            playSound('wrong');
+
+            showFeedback(false, "¡SE ACABÓ EL TIEMPO!", currentQuestion.explanation);
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            clearInterval(timerInterval);
+            const buttons = document.querySelectorAll('#options-container button');
+            buttons.forEach(btn => btn.disabled = true);
+
+            const isCorrect = currentQuestion.points === 20 || selectedIndex === currentQuestion.correct;
+
+            if (isCorrect) {
+                selectedBtn.classList.add('option-correct');
+                const points = currentQuestion.points ?? 5;
+                score += points;
+                correctAnswers++;
+                updateHUD();
+                playSound('correct');
+                const message = correctAnswers % 3 === 0
+                    ? PRIZE_MESSAGES[(Math.floor(correctAnswers / 3) - 1) % PRIZE_MESSAGES.length]
+                    : '';
+                const title = points === 20 ? '¡MODO URBANO TE REGALA 20 PUNTOS!' : '¡CORRECTO! +5 PUNTOS';
+                showFeedback(true, title, currentQuestion.explanation, message);
+            } else {
+                selectedBtn.classList.add('option-wrong');
+                buttons[currentQuestion.correct].classList.add('option-correct');
+                lives--;
+                updateHUD();
+                playSound('wrong');
+                showFeedback(false, "¡UPS! FALLASTE EL PASO", currentQuestion.explanation);
+            }
+        }
+
+        function showFeedback(isCorrect, title, explanation, message = "") {
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExp = document.getElementById('feedback-explanation');
+
+            feedbackTitle.textContent = title;
+            feedbackTitle.className = `font-urban font-black text-lg mb-1 ${isCorrect ? 'text-emerald-400' : 'text-pink-400'}`;
+            feedbackExp.textContent = message ? explanation + " " + message : explanation;
+
+            feedbackBox.classList.remove('hidden');
+        }
+
+        function nextTurn() {
+            if (lives <= 0) {
+                endGame(false);
+            } else {
+                prepareWheelTurn();
+            }
+        }
+
+        function downloadResult() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1080;
+            canvas.height = 720;
+            const ctx = canvas.getContext('2d');
+            const background = ctx.createLinearGradient(0, 0, 1080, 720);
+            background.addColorStop(0, '#1c1034');
+            background.addColorStop(1, '#390b29');
+            ctx.fillStyle = background;
+            ctx.fillRect(0, 0, 1080, 720);
+            ctx.strokeStyle = '#ff3ca7';
+            ctx.lineWidth = 5;
+            ctx.strokeRect(36, 36, 1008, 648);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 54px Arial';
+            ctx.fillText('MODO URBANO TRIVIA', 540, 155, 930);
+            ctx.font = 'bold 46px Arial';
+            ctx.fillText(document.getElementById('final-player').textContent, 540, 300, 910);
+            ctx.fillStyle = '#52f0ff';
+            ctx.font = 'bold 112px Arial';
+            ctx.fillText(document.getElementById('final-score').textContent + ' PTS', 540, 495, 900);
+            const link = document.createElement('a');
+            link.download = 'modo-urbano-resultado.png';
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
+
+        function endGame(completedAll) {
+            clearInterval(timerInterval);
+            showScreen('screen-end');
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-player').textContent = document.getElementById('player-display').textContent;
+            document.getElementById('correct-count-text').textContent = 
+                `${correctAnswers} respuesta${correctAnswers === 1 ? '' : 's'} correcta${correctAnswers === 1 ? '' : 's'}`;
+
+            const endTitle = document.getElementById('end-title');
+            const endIcon = document.getElementById('end-icon');
+            const msgEl = document.getElementById('encouraging-message');
+
+            if (completedAll) {
+                playSound('correct');
+                endTitle.textContent = "¡LEYENDA DE MODO URBANO!";
+                endIcon.className = "fa-solid fa-trophy text-3xl text-yellow-300";
+                msgEl.textContent = "¡Completaste el desafío del estudio! Tu conocimiento musical y de baile urbano está a nivel profesional. ¿Te animás a jugar otra vez para mantener la corona?";
+            } else {
+                playSound('gameover');
+                endTitle.textContent = "¡PERDISTE! VOLVÉS A RONDA 1";
+                endIcon.className = "fa-solid fa-fire-flame-curved text-3xl text-white";
+                const randomMsg = ENCOURAGING_MESSAGES[Math.floor(Math.random() * ENCOURAGING_MESSAGES.length)];
+                msgEl.textContent = `"${randomMsg}" — ¡Arrancás de nuevo desde la Ronda 1 y 0 puntos!`;
+            }
+        }
+    </script>
+</body>
+</html>
