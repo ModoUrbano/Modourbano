@@ -23,10 +23,25 @@ li::marker { color: var(--group); }
 li span { font-size: .82em; color: #ddd4ef; }
 @media (max-width: 880px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .groups { grid-template-columns: 1fr; } }
+#fortinera-code-form { display: grid; gap: .75rem; max-width: 22rem; }
+#fortinera-code-form input, #fortinera-code-form button { font: inherit; color: inherit; background: #161320; border: 1px solid #a788dc; border-radius: .75rem; padding: .75rem 1rem; }
+#fortinera-code-form button { cursor: pointer; font-weight: 700; }
+#fortinera-code-error { margin: 0; color: #ffb3c2; }
 </style>
 </head>
 <body>
-<main>
+<main id="fortinera-access">
+  <a href="./index.html">Volver al inicio</a>
+  <h1>Fortinera 2027</h1>
+  <form id="fortinera-code-form">
+    <label for="fortinera-code">Código de acceso</label>
+    <input id="fortinera-code" type="password" inputmode="numeric" maxlength="7" required>
+    <button type="submit">Ingresar</button>
+    <p id="fortinera-code-error" role="alert"></p>
+  </form>
+  <noscript>Activá JavaScript para ingresar el código.</noscript>
+</main>
+<main id="fortinera-content" hidden>
   <a href="./index.html">Volver al inicio</a>
   <h1>Fortinera 2027</h1>
   <section class="attire-rules" aria-labelledby="norma-vestimenta">
@@ -162,5 +177,29 @@ li span { font-size: .82em; color: #ddd4ef; }
     </section>
   </div>
 </main>
+<script>
+  const access = document.getElementById('fortinera-access');
+  const form = document.getElementById('fortinera-code-form');
+  const code = document.getElementById('fortinera-code');
+  const error = document.getElementById('fortinera-code-error');
+  const content = document.getElementById('fortinera-content');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (code.value.trim() !== '7550822') {
+      error.textContent = 'Código incorrecto. Volvé a intentarlo.';
+      code.select();
+      return;
+    }
+
+    form.reset();
+    error.textContent = '';
+    access.hidden = true;
+    content.hidden = false;
+    const title = content.querySelector('h1');
+    title.tabIndex = -1;
+    title.focus();
+  });
+</script>
 </body>
 </html>
